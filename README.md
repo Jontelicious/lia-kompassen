@@ -78,7 +78,7 @@ Kursintyg är inte automatiskt yrkescertifieringar. Studier/egna labbar är inte
 ## Lagring och säkerhetskopior
 
 - **Exportera säkerhetskopia** ger en JSON-fil med profil och alla poster. Den innehåller inte appkoden, bilagor, dokumentens innehåll eller temavalet. Förvara den privat.
-- **Importera säkerhetskopia** ersätter ALLA poster och profilen efter bekräftelse. Exportera först. Filens struktur kontrolleras innan appen ändrar data; detta är ingen faktagranskning av innehållet. Import är inte ett sätt att lägga till enstaka annonser.
+- **Importera säkerhetskopia** visar först antal nuvarande och importerade poster samt ifyllda profilfält. Vid bekräftelse ersätts ALLA poster och profilen med innehållet i filen; inga standardposter läggs till. Exportera först. Filens struktur kontrolleras innan appen ändrar data; detta är ingen faktagranskning av innehållet. Import är inte ett sätt att lägga till enstaka annonser.
 - Ingen inloggning, krypterad lagring eller synk ingår. Personer med åtkomst till samma webbläsarprofil och kod som körs från samma webbursprung kan läsa lokal lagring.
 - Rensad webbläsardata, privat läge, annan webbläsare/enhet/adress/port eller flyttad lokal fil kan ge tom/separat lagring. Exportera innan du flyttar och importera i din nya kopia.
 - Appen använder egna lagringsnycklar per webbplatssökväg för att undvika att olika repo-kopior blandas ihop. Detta är namnseparering, inte en säkerhetsgräns eller separata användarkonton.

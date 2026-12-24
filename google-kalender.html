@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Google Kalender · LIA-kompassen</title>
+  <link rel="icon" href="icon192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="guide-page">
+    <p><a href="./">Till LIA-kompassen</a></p>
+    <h1>Google Kalender</h1>
+    <section class="card guide-section">
+      <h2>Spara ett kalenderutkast</h2>
+      <ol>
+        <li>Öppna <strong>Arbetsgivare</strong> i LIA-kompassen och välj en arbetsgivare. Klicka på <strong>Planera uppföljning</strong>, välj datum och klicka på <strong>Spara i appen</strong>.</li>
+        <li>Öppna <strong>Kalender</strong> i sidomenyn. Klicka på den turkosmarkerade dagen och sedan på knappen <strong>Kalender</strong> bredvid uppföljningen i listan.</li>
+        <li>Kontrollera datumet i rutan <strong>Kalenderutkast</strong>. Kryssa i <strong>Ta med arbetsgivarens namn</strong> om du vill ha det i rubriken. Klicka på <strong>Öppna i Google Kalender</strong>.</li>
+        <li>Välj kalender i Google Kalender och klicka på <strong>Spara</strong> (<strong>Save</strong>). Ändrar du datumet senare, uppdatera även den sparade händelsen i Google Kalender.</li>
+      </ol>
+    </section>
+    <section class="card guide-section">
+      <h2>Valfritt · spara direkt till kalendern LIA</h2>
+      <p>Direktsparande är ett tillägg för en egen, åtkomstskyddad installation med server och HTTPS. Studentmallen använder kalenderutkast. Du kan be en valfri kodassistent hjälpa dig bygga tillägget i din egen kopia.</p>
+      <ol>
+        <li>Öppna <strong>Google Cloud Console</strong>. Välj projektväljaren överst, skapa eller välj projektet för din LIA-kompass och kontrollera att det är aktivt.</li>
+        <li>Öppna <strong>APIs &amp; Services → Library</strong>. Sök på <strong>Google Calendar API</strong>, öppna resultatet och välj <strong>Enable</strong>. Om du ser <strong>Manage</strong> eller status <strong>Enabled</strong> är API:t redan aktiverat.</li>
+        <li>Öppna <strong>Google Auth Platform → Branding</strong>. Välj <strong>Get started</strong> om den visas. Ange appnamn, supportadress och kontaktadress. Använder du ett privat Google-konto i ett externt testprojekt, gå till <strong>Audience → Test users → Add users</strong> och lägg till det konto som ska använda kalendern.</li>
+        <li>Gå till <strong>Data Access → Add or remove scopes</strong>. Lägg till <code>https://www.googleapis.com/auth/calendar.app.created</code> för kalendern som appen skapar. Lägg till <code>openid</code> om servern använder Googles konto-ID för att identifiera anslutningen.</li>
+        <li>Gå till <strong>Clients → Create client</strong>. Välj <strong>Web application</strong>. Under <strong>Authorized redirect URIs</strong> väljer du <strong>Add URI</strong> och anger den exakta callback-adress som servern använder, exempelvis <code>https://lia.example.org/api/google-calendar/callback</code> med din egen domän. Välj <strong>Create</strong>.</li>
+        <li>Lägg klient-ID och klienthemlighet i serverns konfiguration enligt värdens instruktioner. Förvara klienthemligheten hos värden. Använd din egen databas för anslutningen och kalender-ID:t.</li>
+      </ol>
+      <p><a href="google-kalender-ai.txt">Öppna instruktionen till valfri kodassistent</a></p>
+      <h3>Kontrollera din privata installation</h3>
+      <ol>
+        <li>Kontrollera att appen och kalenderns API kräver ägaråtkomst. Anslut sedan ditt Google-konto från en fiktiv uppföljning.</li>
+        <li>Välj <strong>Lägg till i kalender</strong>. Öppna Google Kalender och kontrollera att kalendern <strong>LIA</strong> har en heldagshändelse på rätt datum. Upprepa åtgärden och kontrollera att det fortfarande finns en enda händelse.</li>
+        <li>Om Google visar <code>redirect_uri_mismatch</code>, jämför serverns callback med adressen under <strong>Clients → Authorized redirect URIs</strong>. Om Google blockerar ett externt testkonto, kontrollera projektet och listan under <strong>Audience → Test users</strong>. För externa projekt i <strong>Testing</strong> kan du behöva ansluta igen efter sju dagar.</li>
+      </ol>
+      <p>Googles dokumentation finns på sidorna om <a href="https://developers.google.com/workspace/calendar/api/quickstart/python#enable_the_api">aktivering av Calendar API</a>, <a href="https://developers.google.com/workspace/guides/create-credentials#oauth-client-id">OAuth-klienter</a>, <a href="https://developers.google.com/workspace/calendar/api/auth">kalenderbehörigheter</a> och <a href="https://support.google.com/cloud/answer/15549945">testanvändare</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

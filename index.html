@@ -1,1 +1,68 @@
-<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LIA-kompassen · Studentmall</title><link rel="stylesheet" href="style.css"><body><aside><h2>◈ LIA-kompassen</h2><small>DIN EGEN LIA-PLANERING</small><nav></nav><p>◎ Studentmall<br>Egna uppgifter · egna källor</p></aside><main><header><span>Öppen studentmall</span><label class="theme-label">Utseende <select id="theme-select" aria-label="Välj färgtema"><option value="system">System</option><option value="light">Ljust</option><option value="dark">Mörkt</option><option value="purple">Lavendel · mörkt</option><option value="lavender-light">Lavendel · ljust</option></select></label></header><section id="view"></section><footer>Ändringar sparas i den här webbläsaren, inte mellan enheter. Exportera regelbundet.<p><button id="export">Exportera säkerhetskopia</button> <label class="button">Importera säkerhetskopia<input hidden type="file" id="import" accept="application/json"></label></p><p id="notice" role="status"></p></footer></main><dialog><form><h2>Redigera post</h2><div id="fields"></div><p>Godkännande gäller endast angiven text eller åtgärd. Appen skickar ingenting.</p><button type="button" id="cancel">Avbryt</button> <button class="primary">Spara i appen</button></form></dialog><script src="storage.js"></script><script src="theme.js"></script><script src="guide.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#181825">
+  <title>LIA-kompassen · Studentmall</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#view">Till innehållet</a>
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+      <div><strong>LIA-kompassen</strong><small>Studentmall</small></div>
+    </div>
+    <button id="menu" type="button" aria-controls="navigation" aria-expanded="false">Meny</button>
+    <nav id="navigation" aria-label="Huvudmeny"></nav>
+    <a class="settings-link" href="#workspace-settings">Säkerhetskopiering</a>
+  </aside>
+  <main>
+    <header class="workspace-bar">
+      <span id="state" class="muted" role="status">Sparar i den här webbläsaren</span>
+      <label class="theme-label">Utseende
+        <select id="theme-select">
+          <option value="system">System</option><option value="light">Ljust</option>
+          <option value="dark">Mörkt</option><option value="purple">Lavendel · mörkt</option>
+          <option value="lavender-light">Lavendel · ljust</option>
+        </select>
+      </label>
+    </header>
+    <section id="view" tabindex="-1"></section>
+    <footer id="workspace-settings" tabindex="-1">
+      <h2>Säkerhetskopiering</h2>
+      <div class="bar">
+        <button id="export" type="button">Exportera data</button>
+        <button id="import-button" type="button">Importera data</button>
+        <input hidden type="file" id="import" accept="application/json">
+      </div>
+      <p class="muted">Exportera en kopia före återställning.</p>
+      <p id="notice" role="status"></p>
+    </footer>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <form>
+      <h2 id="dialog-title" tabindex="-1">Redigera post</h2>
+      <div id="fields"></div>
+      <div class="dialog-actions">
+        <p>Godkännande gäller endast angiven text eller åtgärd. Appen skickar ingenting.</p>
+        <button type="button" id="cancel">Avbryt</button>
+        <button type="button" id="close-application">Stäng</button>
+        <button type="button" id="edit-open-application" class="primary">Redigera</button>
+        <button type="submit" class="primary">Spara i appen</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="storage.js"></script>
+  <script src="theme.js"></script>
+  <script src="guide.js"></script>
+  <script src="watch.js"></script>
+  <script src="work.js"></script>
+  <script src="calendar-view.js"></script>
+  <script src="contact-import.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

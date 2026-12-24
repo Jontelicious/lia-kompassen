@@ -1,111 +1,77 @@
 # LIA-kompassen · Studentmall
 
-En tom svensk mall för LIA-förberedelser: egna fakta och projekt, CV/materialstatus, arbetsgivarjämförelse, formuleringar, intervjuträning och ansökningsplanering. Ljust, mörkt, systemtema, Lavendel · mörkt och Lavendel · ljust ingår.
+En svensk arbetsyta för att planera LIA. Följ upp arbetsgivare i kalendern, håll ordning på kontakter och ansökningar i Kanban, samla CV och projekt och förbered intervjuer.
 
-**Ingen installation, AI-tjänst eller API-nyckel behövs för webbversionen.** Den enkla huvudversionen består av HTML, CSS och JavaScript utan npm, externa kodbibliotek eller byggsteg. Den är separat från den mer omfattande Lovable-versionen.
+Mallen startar tom. Du kan använda den utan konto, AI-tjänst, API-nyckel eller byggsteg. Uppgifterna sparas i den webbläsare där du använder appen.
 
 - [Testa webbversionen](https://jontelicious.github.io/lia-kompassen/)
-- [Skapa eget repo från mallen](https://github.com/Jontelicious/lia-kompassen/generate)
-- [Valfri Lovable-version: Remix](https://lovable.dev/projects/15b75fd8-8524-452a-8939-c7c54e4327df/remix)
+- [Skapa ett eget repo från mallen](https://github.com/Jontelicious/lia-kompassen/generate)
+- [Läs snabbguiden](kom-igang-guide.txt)
+- [Läs om Google Kalender](#google-kalender)
+- [Hämta instruktionen till valfri AI](kom-igang-ai.txt)
+- [Hämta instruktionen för egen privat synk](privat-synk-ai.txt)
 
-## Välj hur du vill börja
+## Kom igång
 
-| Väg | Vad behövs? | Passar dig som vill |
-| --- | --- | --- |
-| Testa webbversionen | Modern webbläsare | Prova med testuppgifter, utan konto eller nedladdning |
-| Use this template + GitHub Pages | Eget GitHub-konto | Ha ett eget repo och en egen webbadress |
-| Klona till datorn | Git; Python 3 för rekommenderad lokal server | Läsa/ändra koden och köra lokalt |
-| Download ZIP | Webbläsare; eventuell lokal server | Hämta filerna utan Git |
-| Lovable Remix | Lovable-konto | Anpassa ramverksversionen med Lovable; villkor/krediter beror på planen |
+1. Öppna webbversionen och välj **Min profil**. Fyll i dina perioder, ort och intressen. Använd fiktiva uppgifter när du provar den delade demon.
+2. Välj **Arbetsgivare → + Arbetsgivare** för att lägga in en organisation och ett uppföljningsdatum. **Översikt** och **Kalender** visar datumet. Du kan även öppna ett kalenderutkast som du själv sparar i Google Kalender.
+3. Lägg till ett ansökningsutkast under **Ansökningar**. Fälten **Länk till CV** och **Länk till karriärsida** ger två separata länkar på ansökningskortet. Välj **Öppna ansökan** för att läsa hela utkastet. Dokumentet ligger kvar där du redan sparar det. Kontrollera vem som kan öppna det.
+4. Lägg in annonser under **Bevakade LIA-platser**. En angiven sista ansökningsdag visas i kalendern. Du kan ta hjälp av [bevakningsprompten](lia-bevakning-ai.txt) och föra in granskade fynd själv.
+5. Exportera dina uppgifter via **Säkerhetskopiering → Exportera data**. Tänk på att JSON-filen innehåller dina poster och behöver förvaras privat.
 
-Du behöver bara välja en väg. Ett mallrepo är också ett vanligt Git-repo som går att klona. En nedladdad ZIP är endast källkod, inte ett installationsprogram. Läs koden innan du kör egna ändringar.
+Ansöknings- och kontaktstatus är egna noteringar. Ett utkast i appen innebär ingen kontakt med arbetsgivaren.
 
-## 1 · Testa direkt
+## Google Kalender
 
-Öppna webbversionen. Välj tema under **Utseende** och läs **Kom igång & AI-stöd**. Appen har inga förifyllda studentuppgifter eller bekräftade arbetsgivare. Använd syntetiska uppgifter i den gemensamma demon.
+Öppna **Kom igång & AI-stöd → Öppna kalenderguiden** i appen. Guiden visar hur du öppnar och sparar ett utkast i Google Kalender och hur du kan sätta upp direktsparande i en egen privat installation. Ta hjälp av [instruktionen för valfri kodassistent](google-kalender-ai.txt) om du vill bygga tillägget i din egen kopia.
 
-Dina inmatade poster skickas inte av appkoden till ett konto, GitHub-repot eller en AI. De lagras i den aktuella webbläsaren. Detta är **inte** ett privat användarkonto eller en dokumenttjänst. Hostingplattformen hanterar webbförfrågningar enligt sina egna villkor. För arbete med egna uppgifter rekommenderas en egen kopia eller lokal körning.
+## Kör lokalt
 
-## 2 · Skapa ett eget repo och en egen webbversion
-
-1. Öppna [huvudrepot](https://github.com/Jontelicious/lia-kompassen).
-2. Välj **Use this template → Create a new repository**. Välj ditt eget konto och ett namn, till exempel `min-lia-kompass`.
-3. Välj **Public** om du använder GitHub Free och vill ha GitHub Pages. Publicera endast tom appkod och generella instruktioner. Lägg aldrig CV, privata dokument, personliga JSON-backuper eller nycklar i repot. Ett privat repo gör inte automatiskt en Pages-webbplats privat.
-4. Skapa repot. Öppna **Settings → Pages** i ditt nya repo.
-5. Välj **Deploy from a branch**, grenen **main**, mappen **/(root)** och **Save**. Ingen GitHub Actions-konfiguration eller npm-installation behövs från dig; GitHub sköter sin Pages-publicering.
-6. Vänta tills Pages visar **Visit site** och öppna din egen adress. Kopierade repo aktiverar inte Pages automatiskt.
-7. Fyll i dina ramar i appens **Min profil**. Skriv personliga poster i appen, inte i källkoden. Kontrollera åtkomst till dokumentlänkar separat.
-
-Din kopia får inte automatiskt senare kodändringar från huvudmallen. Exportera dina poster innan du byter adress, version eller lagringsupplägg. Vanlig `git pull` i ett klonat repo hämtar däremot kodändringar från dess konfigurerade remote; det synkar inte dina webbläsarposter.
-
-## 3 · Klona och kör på datorn
-
-Kräver Git. Python 3 används som en liten lokal webbserver; inga tredjepartspaket installeras.
+Öppna **Code → Download ZIP** på GitHub och packa upp filerna. Du som använder Git kan klona i stället.
 
 ```sh
 git clone https://github.com/Jontelicious/lia-kompassen.git
 cd lia-kompassen
-python3 start.py
 ```
 
-På Windows, använd `py -3 start.py` i den klonade mappen. På system där Python 3 heter `python`, använd `python start.py`.
+1. Installera [Python 3](https://www.python.org/downloads/) om det saknas.
+2. Öppna terminalen i appens mapp och kör **`python3 start.py`** på Linux eller macOS. Kör **`py -3 start.py`** i Windows PowerShell.
+3. Öppna [http://127.0.0.1:8765/](http://127.0.0.1:8765/) och håll terminalen öppen medan du använder appen. Stoppa servern med **Ctrl+C**.
 
-Öppna **http://127.0.0.1:8765/**. Stoppa med **Ctrl+C**. Servern lyssnar bara på din dator, inte på nätverket. Behåll samma adress och port för samma webbläsarlagring. Programmet ändrar inte källfilerna när du fyller i appen.
+Servern lyssnar på din egen dator. Använd samma webbläsarprofil, adress och port nästa gång. För att flytta till en annan enhet, exportera först och importera i den nya kopian. Import ersätter arbetsytan efter att du granskat och bekräftat innehållet.
 
-Du kan även öppna `index.html` direkt. Sparande och urklipp vid `file://` varierar mellan webbläsare; använd lokal server om det inte fungerar. Flytt av mappen kan ändra vilken lagring webbläsaren använder. Om Python/Git saknas kan du använda webbversionen tills du valt att installera verktygen från deras officiella källor.
+### Om du vill ha hjälp av en AI
 
-För en egen utvecklingskopia med egen Git-historik: välj **Use this template** först och klona sedan URL:en till ditt nya repo. En vanlig klon av huvudmallen ger dig inte skrivrättigheter till originalet.
+Öppna din valfria AI eller kodassistent och använd instruktionen nedan. En AI utan terminalåtkomst kan visa vad du ska göra.
 
-## 4 · Hämta utan Git
+> Hjälp mig starta min kopia av LIA-kompassen lokalt. Fråga vilket operativsystem jag använder och om jag redan har laddat ned eller klonat mappen. Visa ett steg i taget. Använd det befintliga startskriptet och öppna appen på 127.0.0.1:8765. Hjälp mig prova med en fiktiv arbetsgivare och göra en JSON-backup. Be mig om lov före installation, ändring i koden eller publicering. Jag delar bara den tomma appkoden och fiktiva testdata.
 
-Välj **Code → Download ZIP** på GitHub. Packa upp filerna innan du öppnar `index.html` eller kör `start.py` enligt ovan. Ingen betald Lovable-plan behövs för GitHub-versionens källkod.
+## Egen webbversion
 
-## 5 · Valfri Lovable-kopia
+1. Välj **Use this template → Create a new repository** i [mallen](https://github.com/Jontelicious/lia-kompassen). För GitHub Free kan du välja ett publikt repo för Pages och lägga endast tom appkod där.
+2. I det nya repot, öppna **Settings → Pages**. Välj **Deploy from a branch**, grenen **main** och mappen **/(root)**. Klicka **Save**.
+3. När sidan är publicerad, öppna **Visit site**. En ny adress har egen webbläsarlagring. Flytta eventuella poster med säkerhetskopiering.
 
-Öppna [Remix-länken](https://lovable.dev/projects/15b75fd8-8524-452a-8939-c7c54e4327df/remix), logga in och välj **Remix project**. Detta är en separat ramverksversion med fler filer och andra beroenden. Kontrollera projektåtkomst och publicerad webbplatsåtkomst var för sig. En remix är inte automatiskt ägarprivat och följer inte senare uppdateringar av originalet. AI-ändringar kan kräva Lovable-krediter. Direkt nedladdning av hela kodbasen i Lovable kräver en betald plan; GitHub-mallen ovan har inte det kravet.
+GitHub Pages är avsett att göra webbplatsen tillgänglig för besökare. Lagra CV, JSON-backuper och nycklar privat. En egen repo-kopia hämtar inte automatiskt framtida kodändringar från mallen. [GitHubs Pages-guide](https://docs.github.com/en/pages/quickstart)
 
-## Kom igång med dina egna underlag
+Den som föredrar Lovable kan använda ett [separat remixprojekt](https://lovable.dev/projects/15b75fd8-8524-452a-8939-c7c54e4327df/remix) och kontrollera dess åtkomst separat.
 
-1. Fyll i **Min profil**: utbildning/klass, LIA-perioder, ort/pendling/distans, intressen och ansökningsplan. Okända skolkrav ska fortsätta stå som okända.
-2. Välj skolans LIA-information, kursplan/roadmap, senaste CV och 1–2 projekt. Bilagor laddas inte upp i appen. Registrera filnamn eller granskade länkar som källor.
-3. Kopiera [AI-instruktionen](kom-igang-ai.txt) från appens guide till den AI du väljer. Ge bara tillgång till de underlag du avser att granska. Ingen AI är nödvändig för att använda appen manuellt.
-4. Be om källregister och motsägelser först. Granska resultatet. Skilj dokumentstyrkt, användarbekräftat, dokumenterat med begränsningar, pågående, planerat och overifierat. En statusetikett är din notering, inte en oberoende kontroll av appen.
-5. Lägg in fakta/projekt, CV svenska/engelska, brev och LinkedIn/GitHub-status, arbetsgivare, formuleringar och övningar i respektive vy. Ange källa, datum, begränsningar och nästa steg. Ange egna osäkra perioder och distansvillkor som okända.
-6. Exportera en säkerhetskopia regelbundet. Godkänd text är inte ett godkänt utskick. Appen kontaktar ingen och skickar inga ansökningar.
+## Valfritt · synk mellan dina egna enheter
 
-Kursintyg är inte automatiskt yrkescertifieringar. Studier/egna labbar är inte anställningar. Lämna inte ut lösenord, personnummer, privata referensuppgifter, bankuppgifter eller hemligt skol-/arbetsmaterial till appen eller en AI.
+Det enklaste sättet att flytta data är JSON-export och import. Automatisk privat synk kräver en egen server och databas. Den publika studentmallen har lokal lagring som standard.
 
-## Lagring och säkerhetskopior
+1. Skapa ett eget privat repo med den tomma koden och lägg till det i din valfria kodassistent. Välj en värd och en egen databas. Ett exempel är en Worker och en D1-databas hos Cloudflare.
+2. Ge assistenten [prompten för privat synk](privat-synk-ai.txt). Den beskriver samma princip som en ägarprivat arbetsyta med versionskontrollerade skrivningar, återställbara lokala utkast och bevarad versionshistorik.
+3. Låt värdens etablerade åtkomstskydd kräva ditt konto för hela din app och alla API-adresser. Kontrollera åtkomst från ett inkognitofönster och från en annan identitet. Följ värdens aktuella instruktioner för serverns verifiering av identitet och sessionsuppgifter. Ha nycklar och databasåtkomst på servern.
+4. Testa först med fiktiva poster på två enheter. Ändra samma post samtidigt och kontrollera att servern avvisar en föråldrad skrivning samt att båda versionerna går att återställa. Testa också att exportera och importera före flytt av riktiga uppgifter.
 
-- **Exportera säkerhetskopia** ger en JSON-fil med profil och alla poster. Den innehåller inte appkoden, bilagor, dokumentens innehåll eller temavalet. Förvara den privat.
-- **Importera säkerhetskopia** visar först antal nuvarande och importerade poster samt ifyllda profilfält. Vid bekräftelse ersätts ALLA poster och profilen med innehållet i filen; inga standardposter läggs till. Exportera först. Filens struktur kontrolleras innan appen ändrar data; detta är ingen faktagranskning av innehållet. Import är inte ett sätt att lägga till enstaka annonser.
-- Ingen inloggning, krypterad lagring eller synk ingår. Personer med åtkomst till samma webbläsarprofil och kod som körs från samma webbursprung kan läsa lokal lagring.
-- Rensad webbläsardata, privat läge, annan webbläsare/enhet/adress/port eller flyttad lokal fil kan ge tom/separat lagring. Exportera innan du flyttar och importera i din nya kopia.
-- Appen använder egna lagringsnycklar per webbplatssökväg för att undvika att olika repo-kopior blandas ihop. Detta är namnseparering, inte en säkerhetsgräns eller separata användarkonton.
-- Ladda aldrig upp en JSON-backup eller dina dokument till ett publikt repo. `.gitignore` är ett skyddsnät, inte en garanti. Kontrollera alltid vad du committar.
+Värdens dokumentation för exemplet [D1 och Workers](https://developers.cloudflare.com/d1/get-started/) · [Ägaråtkomst med Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
 
-## Valfri bevakning av LIA-annonser
+## Lagring, säkerhetskopiering och vidareutveckling
 
-Kopiera [bevakningsprompten](lia-bevakning-ai.txt) i guiden. Ange perioder, teknikområden, ort/pendling/distans, frekvens och tidszon. AI-miljön måste faktiskt stödja webbsökning och schemalagda uppgifter. En inklistrad prompt startar ingen bevakning.
+- Håll backupen privat. Den innehåller profil, poster och deras länkar. Dokumenten bakom länkarna ligger kvar hos sin leverantör. Temavalet sparas i webbläsaren.
+- Rensad webbläsardata eller byte av profil, adress, port eller enhet kan ge en tom arbetsyta. Exportera före en flytt. Import ersätter innehållet efter en sammanfattning och en bekräftelse.
+- Mallen använder statiska HTML-, CSS- och JavaScript-filer. `index.html` är ingången, `storage.js` hanterar lokal lagring och backup, `app.js` samlar vyer och formulär. `work.js`, `watch.js`, `calendar-view.js` och `contact-import.js` hanterar sina respektive arbetsflöden.
+- Rapportera fel med webbläsare, steg och förväntat resultat. Använd en fiktiv testpost och anonymiserade skärmbilder.
 
-Be om originalannons, datum, matchningsmotivering, okända villkor, dubblettkontroll, historik för stängda annonser samt notifieringar och felrapportering. Okänd LIA-period och generell distanspolicy är inte bekräftad LIA-matchning.
-
-**Grundmallen har ingen server eller skrivkoppling för automatisk sparning.** Lägg in fynd manuellt under Arbetsgivare. Automatisk sparning kräver separat privat lagring, en avgränsad anslutning och uttryckligt godkännande av målapp, tillåtna uppdateringar, dubblettregler och notifieringar. Lägg aldrig hemliga nycklar i frontend. Begär ett test och instruktioner för paus/avslut. Ansökningar, kontakter och publiceringar ingår inte.
-
-## Uppdatera, felsök och rapportera
-
-- Börja med testuppgifter. Testa tema + omladdning, post/profil och export/import innan riktiga uppgifter läggs in.
-- Exportera innan koduppdatering. Om appen fungerar i egen flik men inte i Lovables inbäddade förhandsvisning, använd egen flik; radera inte data som första åtgärd.
-- Rapportera webbläsare, steg, förväntat och faktiskt resultat i ett GitHub-ärende. Använd anonymiserade skärmbilder. Bifoga aldrig personlig backup, CV eller hemligheter.
-- Säkerhetskänsliga brister ska inte innehålla persondata eller hemligheter i offentliga ärenden. Dela bara en minimal, syntetisk reproduktion.
-- Mobilanpassning finns i CSS; bred mobil- och webbläsarverifiering återstår. Det här är en studentmall för test, inte en granskad dokument- eller rekryteringstjänst.
-
-## Filer och underhåll
-
-`index.html` är ingången, `style.css` styr utseendet, `app.js` vyerna, `storage.js` lagringsnycklar/import och `theme.js` temat. `guide.js` visar instruktionerna. TXT-filerna är nedladdningsbara AI-/användarguider. `start.py` är en valfri lokal server. Inga beroenden eller byggsteg krävs.
-
-Ändra generella instruktioner i README/TXT och motsvarande text i `guide.js`. Kontrollera att de stämmer överens. Personliga fakta ska fyllas i genom appen. Lovable-kopian underhålls separat; denna version är huvudmallen för enkel lokal körning.
-
-## Licens
-
-MIT, se [LICENSE](LICENSE). Du får använda, ändra och dela koden enligt licensen. Undvik att dela personuppgifter med mallen.
+[MIT-licens](LICENSE).

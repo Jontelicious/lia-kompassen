@@ -1,0 +1,33 @@
+PROMPT · PRIVAT SYNK I MIN EGEN LIA-KOMPASS
+
+Hjälp mig sätta upp en privat LIA-Kompass för mina egna enheter. Utgå
+från den tomma studentmallen som jag klonat. Fråga först vilken värd
+jag vill använda och vilket konto som ska ha åtkomst. Föreslå annars
+Cloudflare Workers, D1 och Cloudflare Access som ett alternativ.
+
+1. Börja i min lokala eller privata repokopia. Behåll lokal lagring,
+   befintliga JSON-backuper och det vanliga gränssnittet. Visa hur jag
+   kan aktivera synk i min kopia efter att vi testat lokalt.
+2. Använd värdens etablerade åtkomstskydd för produktion, förhandsvisningar,
+   statiska filer och API. Kontrollera ägarens identitet på servern med
+   värdens officiella mekanism. Använd samma ursprung för app och API
+   och skydda ändrande anrop mot begäranden från andra webbplatser.
+   Lägg nycklar i värdens hemlighetshantering och behåll databasen bakom
+   servern. Använd aktuella officiella instruktioner för den valda värden.
+3. Lagra varje accepterad version med versionsnummer. Läs aktuell
+   version och spara bara om basversionen som användaren redigerade
+   fortfarande är den aktuella. Gör kontroll och skrivning atomiskt.
+   Om de skiljer sig, visa konflikten och bevara båda kopiorna. Låt
+   ägaren välja hur konflikten ska lösas. Bevara lokala ändringar om
+   nätverket försvinner, och erbjud export före återställning.
+4. Testa med fiktiva uppgifter. Prova två webbläsare eller enheter,
+   en nekad åtkomst från ett annat konto och i inkognito, redigering
+   offline, motstridiga samtidiga ändringar och återställning från
+   säkerhetskopia. Visa hur jag vet att synken har lyckats.
+5. Visa vilka filer och värdinställningar du tänker ändra. Låt mig
+   granska dem innan utrullning eller lagring av riktiga uppgifter.
+   Berätta hur jag säkerhetskopierar och återgår till lokal lagring.
+
+Be mig inte klistra in nycklar, privata kontakter, CV eller skarpa JSON-
+backuper i chatten. Hjälp mig att lägga hemligheter direkt hos värden
+när det behövs. Behåll publika studentmallen som separat arbetsyta.

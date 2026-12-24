@@ -4,13 +4,20 @@ const storagePrefix = appPath === '/' ? 'lia-student' : `lia-student@${appPath}`
 const storageKey = suffix => `${storagePrefix}-${suffix}`;
 const storageGet = suffix => { try { return localStorage.getItem(storageKey(suffix)); } catch { return null; } };
 const profileFields = ['Namn eller alias','Utbildning och klass','LIA-perioder','Ort och pendling','Distansönskemål','Intresseområden','Kända skolkrav','Ansökningsplan'];
+const requiredStudentLists = ['facts','materials','orgs','phrases','applications','practice'];
+const studentLists = [...requiredStudentLists,'watches'];
+const emptyStudentData = () => Object.fromEntries(studentLists.map(key => [key, []]));
 function parseStudentBackup(text) {
- const x = JSON.parse(text), names = ['facts','materials','orgs','phrases','applications','practice'];
- if (!x || x.schema !== 1 || !x.data || Array.isArray(x.data) || Object.keys(x.data).length !== names.length ||
-  !names.every(k => Array.isArray(x.data[k]) && x.data[k].every(o => o && !Array.isArray(o) && typeof o.title === 'string' && typeof o.status === 'string' && Object.values(o).every(v => typeof v === 'string')))) throw Error('Ogiltiga poster');
+ const x = JSON.parse(text), data = x?.data;
+ const validList = rows => Array.isArray(rows) && rows.every(row => row && !Array.isArray(row) &&
+  typeof row.title === 'string' && typeof row.status === 'string' && Object.values(row).every(value => typeof value === 'string'));
+ if (x?.schema !== 1 || !data || typeof data !== 'object' || Array.isArray(data) ||
+  Object.keys(data).some(key => !studentLists.includes(key)) ||
+  !requiredStudentLists.every(key => Object.hasOwn(data,key) && validList(data[key])) ||
+  (Object.hasOwn(data,'watches') && !validList(data.watches))) throw Error('Ogiltiga poster');
  const p = x.profile === undefined ? {} : x.profile;
  if (!p || typeof p !== 'object' || Array.isArray(p) || !Object.entries(p).every(([k,v]) => profileFields.includes(k) && typeof v === 'string')) throw Error('Ogiltig profil');
- return {data: x.data, profile: {...p}};
+ return {data: {...emptyStudentData(),...data}, profile: {...p}};
 }
 function persistStudentBackup(snapshot) {
  let oldData, oldProfile;

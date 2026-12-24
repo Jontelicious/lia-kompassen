@@ -1,0 +1,30 @@
+PROMPT · DIREKTSPARANDE TILL GOOGLE KALENDER
+
+Hjälp mig lägga till direktsparande i en egen privat kopia av
+LIA-kompassen. Läs google-kalender.html och fråga först om jag har en
+egen server med HTTPS, databas och etablerat åtkomstskydd för ägaren.
+Hjälp mig steg för steg med ett valfritt servertillägg i min egen kopia.
+Behåll kalenderutkast och lokal lagring som standard.
+
+1. Visa exakt vilken callback-adress servern ska använda. Hjälp mig
+   hitta rätt Google Cloud-projekt, Calendar API, Branding, Audience,
+   Data Access och Clients. Använd Calendar API-behörigheten
+   https://www.googleapis.com/auth/calendar.app.created för en separat
+   kalender LIA, och openid om servern behöver identifiera kontot.
+2. Använd etablerad OAuth-klient på servern och följ Googles och
+   värdens aktuella dokumentation. Bind anslutningen till ägarens
+   session och skydda ändrande anrop. Låt mig lägga klienthemlighet
+   och övriga hemligheter direkt i värdens hemlighetshantering.
+   Förvara refresh-token server-side med värdens skydd för hemligheter.
+3. Visa datum och rubrik före sparandet. Spara heldagshändelsen först
+   när jag aktivt väljer Lägg till i kalender. Föreslå en generell rubrik
+   och låt mig välja om arbetsgivarnamnet ska följa med. Skicka bara
+   rubrik och datum som händelseuppgifter. Återanvänd samma kalender
+   och förhindra dubbla händelser även efter omförsök.
+4. Använd fiktiva poster för att prova första sparandet, dubbla klick,
+   avbruten anslutning och åtkomst från en annan identitet. Visa hur
+   jag kan koppla från Google och använda kalenderutkast igen. Låt mig
+   granska före driftsättning eller användning av riktiga uppgifter.
+
+Be mig inte klistra in nycklar, token, CV, kontaktuppgifter eller
+skarpa JSON-backuper i chatten. Låt mig själv godkänna Google-åtkomsten.

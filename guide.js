@@ -1,22 +1,10 @@
 function guideView(){
- return head('Kom igång & AI-stöd','Starta mallen lokalt, eller prova i webbläsaren. Du kan använda valfri AI som hjälp.')+`
-  <section class="card guide-section">
-   <h2>Starta på din dator</h2>
-   <ol>
-    <li>Öppna <a href="https://github.com/Jontelicious/lia-kompassen">GitHub-mallen</a>. Välj <b>Code → Download ZIP</b> och packa upp filerna, eller klona repot.</li>
-    <li>Öppna en terminal i mappen. Kör <code>python3 start.py</code> på Linux eller macOS, eller <code>py -3 start.py</code> i Windows.</li>
-    <li>Öppna <a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a>. Låt terminalen vara öppen medan du använder appen.</li>
-   </ol>
-   <details><summary>Be en AI hjälpa dig steg för steg</summary>
-    <p>Hjälp mig starta min kopia av LIA-kompassen lokalt. Fråga vilket operativsystem jag har. Utgå från projektets startskript och visa ett steg i taget. Prova med en fiktiv arbetsgivare.</p>
-   </details>
-   <p><a href="kom-igang-guide.txt">Öppna snabbguiden</a></p>
-  </section>
+ return head('Kom igång & AI-stöd')+`
   <section class="card guide-section">
    <h2>Förbered din LIA</h2>
    <ol>
     <li>Börja i <b>Min profil</b> och fyll i de skolkrav och perioder du känner till.</li>
-    <li>Lägg till arbetsgivare och uppföljningar. Registrera annonser och sista ansökningsdag i <b>Bevakade LIA-platser</b>.</li>
+    <li>Välj <b>Arbetsgivare → + Arbetsgivare</b> och lägg till en arbetsgivare du vill följa upp. Registrera annonser och sista ansökningsdag i <b>Bevakade LIA-platser</b>.</li>
     <li>Lägg in ansökningsutkast i <b>Ansökningar</b> och länka varje versions CV. Följ status i <b>Kanban</b>.</li>
    </ol>
    <p><a href="kom-igang-ai.txt">Instruktion för AI-stöd med dina underlag</a> · <a href="lia-bevakning-ai.txt">Prompt för annonsbevakning</a></p>

@@ -1,13 +1,22 @@
 # LIA-kompassen · Studentmall
 
+[![Illustrerad retroarbetsplats med kompass, kalender och anteckningsbok i lavendeltoner](assets/social-preview.jpg)](https://jontelicious.github.io/lia-kompassen/)
+
+**Planera. Organisera. Följ upp.**
+
+**[Öppna webbappen](https://jontelicious.github.io/lia-kompassen/)** · **[Skapa ett eget repo från mallen](https://github.com/Jontelicious/lia-kompassen/generate)** · [Kom igång](#kom-igång)
+
 En svensk arbetsyta för att planera LIA. Följ upp arbetsgivare i kalendern, håll ordning på kontakter och ansökningar i Kanban, samla CV och projekt och förbered intervjuer.
 
 Mallen startar tom. Du kan använda den utan konto, AI-tjänst, API-nyckel eller byggsteg. Uppgifterna sparas i den webbläsare där du använder appen.
 
-- [Testa webbversionen](https://jontelicious.github.io/lia-kompassen/)
-- [Skapa ett eget repo från mallen](https://github.com/Jontelicious/lia-kompassen/generate)
+**English summary:** A local-first Swedish web application template for vocational internship (LIA) planning, employer contacts, application tracking and follow-ups. No account or build step is required for the public template. Optional private synchronization requires a separate setup.
+
+Omslagsbilden är en illustration, inte en skärmbild av appen. Prova gärna webbappen med fiktiva uppgifter.
+
 - [Läs snabbguiden](kom-igang-guide.txt)
 - [Läs om Google Kalender](#google-kalender)
+- [Kör lokalt](#kör-lokalt)
 - [Hämta instruktionen till valfri AI](kom-igang-ai.txt)
 - [Hämta instruktionen för egen privat synk](privat-synk-ai.txt)
 

@@ -19,11 +19,12 @@ function parseStudentBackup(text) {
  if (!p || typeof p !== 'object' || Array.isArray(p) || !Object.entries(p).every(([k,v]) => profileFields.includes(k) && typeof v === 'string')) throw Error('Ogiltig profil');
  return {data: {...emptyStudentData(),...data}, profile: {...p}};
 }
-function persistStudentBackup(snapshot) {
+function persistStudentBackup(snapshot, {onlyIfEmpty = false} = {}) {
  let oldData, oldProfile;
  try {
   oldData = localStorage.getItem(storageKey('v1'));
   oldProfile = localStorage.getItem(storageKey('profile'));
+  if(onlyIfEmpty && (oldData !== null || oldProfile !== null)) return false;
   localStorage.setItem(storageKey('v1'), JSON.stringify(snapshot.data));
   localStorage.setItem(storageKey('profile'), JSON.stringify(snapshot.profile));
   return true;

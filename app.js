@@ -1,7 +1,10 @@
 const sameRecord=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(key=>a[key]===b[key]);
 const employerWork=o=>o.work?.trim()||'Ej verifierat';
-let db=emptyStudentData(), storageBlocked=false;
-try{
+const demoState=typeof demoWorkspace==='undefined'?null:demoWorkspace.open();
+let db=demoState?.snapshot.data??emptyStudentData(), profile=demoState?.snapshot.profile??{};
+let storageBlocked=Boolean(demoState?.message);
+if(storageBlocked)document.querySelector('#state').textContent=demoState.message;
+if(!demoState)try{
  const raw=storageGet('v1');
  if(raw!==null)db=parseStudentBackup(JSON.stringify({schema:1,data:JSON.parse(raw)})).data;
 }catch{
@@ -43,7 +46,8 @@ $('#menu').onclick=e=>{
  menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')==='false');
 };
 $('.settings-link').onclick=()=>$('#menu').setAttribute('aria-expanded','false');
-$('#import-button').onclick=()=>$('#import').click();
+if(demoState)$('#reset-demo').onclick=demoWorkspace.reset;
+else $('#import-button').onclick=()=>$('#import').click();
 function save(){
  try {
   if(storageBlocked)throw Error('Existing storage needs recovery');
@@ -271,7 +275,15 @@ if(o.status==='Verifierat'){
  if(k==='orgs'&&previous&&company===previous)company=o;
  finishEdit(`[data-edit="${k}:${i<0?db[k].length-1:i}"]`);
 };
-$('#export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({schema:1,data:db,profile:profile},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='lia-kompassen-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('#import').onchange=async e=>{
+$('#export').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,data:db,profile},null,2)],{type:'application/json'}));
+ const link=document.createElement('a');
+ link.href=url;
+ link.download=demoState?'lia-kompassen-demo-backup.json':'lia-kompassen-backup.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+if(!demoState)$('#import').onchange=async e=>{
  try {
   if(!e.target.files[0]) return;
   const snapshot=parseStudentBackup(await e.target.files[0].text());
@@ -283,7 +295,18 @@ $('#export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({sc
   db=snapshot.data;profile=snapshot.profile;storageBlocked=false;company=null;$('#state').textContent='Sparat i den här webbläsaren';render();$('#notice').textContent='Säkerhetskopian har importerats.';
  }catch{alert('Ogiltig eller oläsbar säkerhetskopia. Inga data ändrades.');}
  finally{e.target.value='';}
-};const profileKeys=profileFields;let profile={};try{profile=JSON.parse(localStorage.getItem(storageKey('profile')))||{}}catch{}function profileView(){return head('Min profil','Fyll i det du vet. Inga dokument laddas upp här.')+`<section class="card">${profileKeys.map(k=>`<label>${esc(k)}<input data-profile="${esc(k)}" value="${esc(profile[k]||'')}" placeholder="Ej angivet / behöver bekräftas"></label>`).join('')}<button id="save-profile" class="primary">Spara profil</button><p id="profile-notice" role="status"></p></section>`}document.addEventListener('click',e=>{if(e.target.id==='save-profile'){document.querySelectorAll('[data-profile]').forEach(el=>profile[el.dataset.profile]=el.value);try{localStorage.setItem(storageKey('profile'),JSON.stringify(profile));document.querySelector('#profile-notice').textContent='Profilen är sparad i den här webbläsaren.'}catch{document.querySelector('#profile-notice').textContent='Kunde inte spara profilen.'}}});
+};
+if(!demoState)try{profile=JSON.parse(localStorage.getItem(storageKey('profile')))||{}}catch{}
+function profileView(){return head('Min profil','Fyll i det du vet. Inga dokument laddas upp här.')+`<section class="card">${profileFields.map(k=>`<label>${esc(k)}<input data-profile="${esc(k)}" value="${esc(profile[k]||'')}" placeholder="Ej angivet / behöver bekräftas"></label>`).join('')}<button id="save-profile" class="primary">Spara profil</button><p id="profile-notice" role="status"></p></section>`}
+document.addEventListener('click',e=>{
+ if(e.target.id!=='save-profile')return;
+ document.querySelectorAll('[data-profile]').forEach(el=>profile[el.dataset.profile]=el.value);
+ try{
+  if(demoState&&storageBlocked)throw Error('Existing demo storage needs recovery');
+  localStorage.setItem(storageKey('profile'),JSON.stringify(profile));
+  $('#profile-notice').textContent='Profilen är sparad i den här webbläsaren.';
+ }catch{$('#profile-notice').textContent='Kunde inte spara profilen.'}
+});
 render();
 
 openWatchFromHash();

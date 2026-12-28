@@ -194,6 +194,20 @@ main { margin-left: var(--sidebar-width); min-width: 0; }
   margin: 0;
 }
 .theme-label select { width: auto; margin: 0; }
+.demo-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px clamp(16px, 2.2vw, 36px) 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.demo-notice > div { flex: 1 1 19rem; min-width: 0; }
+.demo-notice p { margin: 2px 0 0; color: var(--subtext); font-size: .875rem; }
 .calendar-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

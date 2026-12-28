@@ -4,7 +4,7 @@
 
 **Planera. Organisera. Följ upp.**
 
-**[Öppna webbappen](https://jontelicious.github.io/lia-kompassen/)** · **[Skapa ett eget repo från mallen](https://github.com/Jontelicious/lia-kompassen/generate)** · [Kom igång](#kom-igång)
+**[Prova interaktiv demo](https://jontelicious.github.io/lia-kompassen/demo/)** · **[Öppna tom studentmall](https://jontelicious.github.io/lia-kompassen/)** · **[Skapa ett eget repo från mallen](https://github.com/Jontelicious/lia-kompassen/generate)** · [Kom igång](#kom-igång)
 
 En svensk arbetsyta för att planera LIA. Följ upp arbetsgivare i kalendern, håll ordning på kontakter och ansökningar i Kanban, samla CV och projekt och förbered intervjuer.
 
@@ -12,7 +12,9 @@ Mallen startar tom. Du kan använda den utan konto, AI-tjänst, API-nyckel eller
 
 **English summary:** A local-first Swedish web application template for vocational internship (LIA) planning, employer contacts, application tracking and follow-ups. No account or build step is required for the public template. Optional private synchronization requires a separate setup.
 
-Omslagsbilden är en illustration, inte en skärmbild av appen. Prova gärna webbappen med fiktiva uppgifter.
+Omslagsbilden illustrerar en arbetsplats för LIA-planering.
+
+Demot börjar med en ifylld fiktiv arbetsyta. Du kan öppna ansökningar, flytta kort i Kanban och prova uppföljningar i kalendern. Ändringar stannar i demots egen lagring i webbläsaren. Välj **Återställ demo** för att ersätta dem med nya exempel. Byt till den tomma studentmallen när du vill börja med egna uppgifter eller importera en säkerhetskopia. När du kör appen lokalt finns demot på [http://127.0.0.1:8765/demo/](http://127.0.0.1:8765/demo/).
 
 - [Läs snabbguiden](kom-igang-guide.txt)
 - [Läs om Google Kalender](#google-kalender)

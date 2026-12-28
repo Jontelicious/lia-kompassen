@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#181825">
+  <title>LIA-kompassen · Interaktiv demo</title>
+  <meta name="description" content="Prova arbetsgivare, ansökningar och uppföljningar i en interaktiv LIA-kompass med fiktiva uppgifter.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="LIA-kompassen">
+  <meta property="og:title" content="LIA-kompassen · Interaktiv demo">
+  <meta property="og:description" content="Testa en ifylld LIA-arbetsyta med fiktiva arbetsgivare, ansökningar och uppföljningar.">
+  <!-- Shared artwork for the public template; customize this URL for a separately branded public copy. -->
+  <meta property="og:image" content="https://jontelicious.github.io/lia-kompassen/assets/social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Illustrerad retroarbetsplats med kompass, kalender och anteckningsbok.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon192.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-demo>
+  <a class="skip" href="#view">Till innehållet</a>
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+      <div><strong>LIA-kompassen</strong><small>Interaktiv demo</small></div>
+    </div>
+    <button id="menu" type="button" aria-controls="navigation" aria-expanded="false">Meny</button>
+    <nav id="navigation" aria-label="Huvudmeny"></nav>
+    <a class="settings-link" href="#workspace-settings">Säkerhetskopiering</a>
+  </aside>
+  <main>
+    <header class="workspace-bar">
+      <span id="state" class="muted" role="status">Sparar i den här webbläsaren</span>
+      <label class="theme-label">Utseende
+        <select id="theme-select">
+          <option value="system">System</option><option value="light">Ljust</option>
+          <option value="dark">Mörkt</option><option value="purple">Lavendel · mörkt</option>
+          <option value="lavender-light">Lavendel · ljust</option>
+        </select>
+      </label>
+    </header>
+    <aside class="demo-notice" aria-label="Demoläge">
+      <div>
+        <strong>Demo med fiktiva uppgifter</strong>
+        <p>Prova att redigera, flytta och planera. Ändringar sparas i den här webbläsarens demoarbetsyta.</p>
+      </div>
+      <a href="../">Öppna tom studentmall</a>
+      <button id="reset-demo" type="button">Återställ demo</button>
+    </aside>
+    <section id="view" tabindex="-1"></section>
+    <footer id="workspace-settings" tabindex="-1">
+      <h2>Säkerhetskopiering</h2>
+      <div class="bar">
+        <button id="export" type="button">Exportera data</button>
+      </div>
+      <p class="muted">Exportera en kopia före återställning. Öppna studentmallen för att importera en egen säkerhetskopia.</p>
+      <p id="notice" role="status"></p>
+    </footer>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <form>
+      <h2 id="dialog-title" tabindex="-1">Redigera post</h2>
+      <div id="fields"></div>
+      <div class="dialog-actions">
+        <p>Godkännande gäller endast angiven text eller åtgärd. Appen skickar ingenting.</p>
+        <button type="button" id="cancel">Avbryt</button>
+        <button type="button" id="close-application">Stäng</button>
+        <button type="button" id="edit-open-application" class="primary">Redigera</button>
+        <button type="submit" class="primary">Spara i appen</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="../storage.js"></script>
+  <script src="../theme.js"></script>
+  <script src="../guide.js"></script>
+  <script src="../watch.js"></script>
+  <script src="../work.js"></script>
+  <script src="../calendar-view.js"></script>
+  <script src="../contact-import.js"></script>
+  <script src="fixtures.js"></script>
+  <script src="demo.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

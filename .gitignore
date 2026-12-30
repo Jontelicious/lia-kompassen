@@ -1,6 +1,7 @@
 # Personal exports and private material must never be committed.
 *backup*.json
 *back-up*.json
+lia-kompassen-*.json
 *.pdf
 *.docx
 *.odt

@@ -1,16 +1,8 @@
 const sameRecord=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(key=>a[key]===b[key]);
 const employerWork=o=>o.work?.trim()||'Ej verifierat';
-const demoState=typeof demoWorkspace==='undefined'?null:demoWorkspace.open();
-let db=demoState?.snapshot.data??emptyStudentData(), profile=demoState?.snapshot.profile??{};
-let storageBlocked=Boolean(demoState?.message);
-if(storageBlocked)document.querySelector('#state').textContent=demoState.message;
-if(!demoState)try{
- const raw=storageGet('v1');
- if(raw!==null)db=parseStudentBackup(JSON.stringify({schema:1,data:JSON.parse(raw)})).data;
-}catch{
- storageBlocked=true;
- document.querySelector('#state').textContent='Lokala poster kunde inte läsas. Återställ från en säkerhetskopia.';
-}
+const demoState=typeof demoWorkspace==='undefined'?null:demoWorkspace;
+let db=emptyStudentData(),profile={},storageBlocked=true;
+document.body.inert=true;
 function isVerificationDate(value){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(value??'')||value.startsWith('0000-'))return false;
  const date=new Date(value+'T00:00:00Z');
@@ -48,14 +40,46 @@ $('#menu').onclick=e=>{
 $('.settings-link').onclick=()=>$('#menu').setAttribute('aria-expanded','false');
 if(demoState)$('#reset-demo').onclick=demoWorkspace.reset;
 else $('#import-button').onclick=()=>$('#import').click();
-function save(){
- try {
-  if(storageBlocked)throw Error('Existing storage needs recovery');
-  localStorage.setItem(storageKey('v1'),JSON.stringify(db));
+function writeProblem(message){
+ $('#state').textContent=message;
+ if($('dialog').open){
+  let error=$('#suggestion-error')||$('#contact-import-error')||$('#write-error');
+  if(!error){
+   error=document.createElement('p');
+   error.id='write-error';
+   error.role='alert';
+   $('#fields').prepend(error);
+  }
+  error.textContent=message;
+  error.scrollIntoView({block:'nearest'});
+ }else if($('#profile-notice'))$('#profile-notice').textContent=message;
+ else if($('#move-result'))$('#move-result').textContent=message;
+}
+function editWorkspace(action){
+ if(storageBlocked){writeProblem(workspaceProblem()||'Kontrollera varningen överst på sidan innan du sparar.');return}
+ const owner=$('dialog').open?editing:null;
+ return withWorkspaceLock(action,message=>{
+  if($('dialog').open&&owner!==editing)$('#state').textContent=message;
+  else writeProblem(message);
+ });
+}
+// Editors supply a new row. Exports and other editors keep seeing the last
+// committed lists until IndexedDB confirms the transaction.
+function saveRecord(key,index,row,done){
+ const list=db[key].slice();
+ const previous=list[index];
+ if(index<0)list.push(row);
+ else list[index]=row;
+ const data={...db,[key]:list};
+ persistStudentBackup({data,profile},()=>{
+  if(key==='orgs'&&companyList===db.orgs){
+   if(previous&&company===previous)company=row;
+   companyList=list;
+  }
+  db=data;
   $('#state').textContent='Sparat i den här webbläsaren';
- } catch {
-  $('#state').textContent='Kunde inte spara lokalt. Exportera dina ändringar innan du stänger sidan.';
- }
+  done();
+ });
 }
 function head(t,d){return `<div class="view-heading"><h1 tabindex="-1">${t}</h1>${d?`<p class="muted">${d}</p>`:''}</div>`}
 function httpsUrl(value){
@@ -204,16 +228,40 @@ $('#edit-open-application').onclick=()=>{
  }
  edit('applications',editing.i);
 };
-function finishEdit(selector){
- save();$('dialog').close();render();
- const target=$(selector);
- const details=target?.closest?.('details');
- if(details)details.open=true;
- (target||$('#view h1'))?.focus();
+function finishEdit(key,index,row,selector,done){
+ const owner=editing,origin=tab;
+ saveRecord(key,index,row,()=>{
+  const active=$('dialog').open&&editing===owner;
+  if(active)$('dialog').close();
+  if(tab!==origin)return;
+  if(active&&key==='facts'){
+   if(factFilter!==-1)factFilter=groupIndex(row);
+   factSearch='';
+  }
+  render();
+  if(!active)return;
+  const target=$(selector);
+  const details=target?.closest?.('details');
+  if(details)details.open=true;
+  (target||$('#view h1'))?.focus();
+  done?.();
+ });
 }
-$('form').onsubmit=e=>{
+$('form').onsubmit=async e=>{
  e.preventDefault();
- const fields=Object.fromEntries(new FormData(e.target));
+ if(writePending){writeProblem('En sparning pågår. Vänta tills den är klar.');return}
+ const request=editing;
+ const values=Object.fromEntries(new FormData(e.target));
+ // Keep Cancel available. A new editor gets its own, editable controls.
+ const inputs=[...$('#fields').children];
+ inputs.forEach(el=>el.inert=true);
+ try{
+  await editWorkspace(()=>{
+   if($('dialog').open&&request===editing)submitEdit(values);
+  });
+ }finally{inputs.forEach(el=>el.inert=false)}
+};
+function submitEdit(fields){
  for(const field of ['cv','careers','pdf','docx']){
   if(fields[field]&&!httpsUrl(fields[field].trim())){
    alert('Ange en giltig HTTPS-länk utan användarnamn eller lösenord.');return;
@@ -224,6 +272,7 @@ $('form').onsubmit=e=>{
   alert('Ange en giltig sista ansökningsdag.');return;
  }
  if(['calendarDraft','applicationPreview'].includes(editing.k))return;
+ if(editing.k==='suggestions'){submitSuggestions(fields);return}
  if(editing.k==='contactImport'){submitContactImport(fields);return}
   const {k,i}=editing, key=['journal','contact','followUp'].includes(k)?'orgs':k, previous=i<0?null:db[key][i];
   // A backup import can replace records while the dialog is open.
@@ -236,13 +285,14 @@ $('form').onsubmit=e=>{
   }
   const clearLegacy=fields.legacyFollowUp==='clear'&&fields.followUp==='';
   delete fields.legacyFollowUp;
+  const draft={...previous};
   if(k==='journal'){
-   if(!addLog(previous,fields)){alert('Kontrollera datum och anteckning.');return}
-   finishEdit(`[data-log="${i}"]`);return;
+   if(!addLog(draft,fields)){alert('Kontrollera datum och anteckning.');return}
+   finishEdit(key,i,draft,`[data-log="${i}"]`);return;
   }
   if(k==='contact'){
-   if(!saveContact(previous,editing.c,fields)){alert('Kontrollera namn och verifieringsdatum.');return}
-   finishEdit(`[data-contact="${i}:-1"]`);return;
+   if(!saveContact(draft,editing.c,fields)){alert('Kontrollera namn och verifieringsdatum.');return}
+   finishEdit(key,i,draft,`[data-contact="${i}:-1"]`);return;
   }
   if(editing.originalFields){
    for(const [key,value] of Object.entries(fields)){
@@ -251,8 +301,8 @@ $('form').onsubmit=e=>{
    }
   }
   if(k==='followUp'){
-   if(!saveFollowUp(previous,fields)){alert('Välj en aktiv kontaktperson och ett datum för uppföljningen.');return}
-   finishEdit(`[data-follow-up="${i}"]`);return;
+   if(!saveFollowUp(draft,fields)){alert('Välj en aktiv kontaktperson och ett datum för uppföljningen.');return}
+   finishEdit(key,i,draft,`[data-follow-up="${i}"]`);return;
   }
   const o={...previous,...fields};
   if(k==='orgs'&&fields.followUp==='')delete o.followUpPerson;
@@ -266,50 +316,237 @@ if(o.status==='Verifierat'){
  }
  if(k==='phrases'&&previous?.status==='Godkänd'&&previous.detail!==o.detail)o.status='Kräver godkännande';
  o.updated=new Date().toISOString();
- if(i<0)db[k].push(o);
- else db[k][i]=o;
- if(k==='facts'){
-  if(factFilter!==-1)factFilter=groupIndex(o);
-  factSearch='';
- }
- if(k==='orgs'&&previous&&company===previous)company=o;
- finishEdit(`[data-edit="${k}:${i<0?db[k].length-1:i}"]`);
-};
-$('#export').onclick=()=>{
- const url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,data:db,profile},null,2)],{type:'application/json'}));
+ finishEdit(k,i,o,`[data-edit="${k}:${i<0?db[k].length:i}"]`);
+}
+function downloadBackup({data,profile},name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,data,profile},null,2)],{type:'application/json'}));
  const link=document.createElement('a');
  link.href=url;
- link.download=demoState?'lia-kompassen-demo-backup.json':'lia-kompassen-backup.json';
+ link.download=name;
  link.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
+}
+$('#export').onclick=()=>downloadBackup({data:db,profile},demoState?'lia-kompassen-demo-backup.json':'lia-kompassen-backup.json');
 if(!demoState)$('#import').onchange=async e=>{
  try {
   if(!e.target.files[0]) return;
   const snapshot=parseStudentBackup(await e.target.files[0].text());
-  const labels={facts:'Fakta och projekt',materials:'CV och profil',orgs:'Arbetsgivare',phrases:'Formuleringar',practice:'Intervjuträning',applications:'Ansökningar',watches:'Bevakade LIA-platser'};
-  const counts=Object.entries(labels).map(([k,label])=>label+': '+db[k].length+' → '+snapshot.data[k].length).join('\n');
+  const counts=Object.entries(studentListLabels).map(([k,label])=>label+': '+db[k].length+' → '+snapshot.data[k].length).join('\n');
   const filled=p=>Object.values(p).filter(value=>typeof value==='string'&&value.trim()).length;
-  if(!confirm('Återställ backupen? Alla nuvarande poster och profilen ersätts. Exportera först om du vill behålla det du har.\n\nNuvarande → backup\n'+counts+'\nIfyllda profilfält: '+filled(profile)+' → '+filled(snapshot.profile))) return;
-  if(!persistStudentBackup(snapshot)){alert('Kunde inte spara importen. Befintliga poster visas fortfarande. Kontrollera lagringen och behåll din säkerhetskopia.');return;}
-  db=snapshot.data;profile=snapshot.profile;storageBlocked=false;company=null;$('#state').textContent='Sparat i den här webbläsaren';render();$('#notice').textContent='Säkerhetskopian har importerats.';
+  if(!confirm('Återställ backupen? Alla nuvarande poster och profilen, inklusive profilutkast, ersätts. Exportera först om du vill behålla det du har.\n\nNuvarande → backup\n'+counts+'\nIfyllda profilfält: '+filled(profile)+' → '+filled(snapshot.profile))) return;
+  const replacedDraft=new Map(profileDraft);
+  await withWorkspaceLock(()=>persistStudentBackup(snapshot,()=>{
+   db=snapshot.data;storageBlocked=false;company=null;
+   // The user agreed to replace the draft visible at confirmation.
+   for(const [key,value] of replacedDraft){
+    if(profileDraft.get(key)===value)profileDraft.delete(key);
+   }
+   acceptProfile(snapshot.profile);
+   $('#recovery')?.remove();
+   $('#export').disabled=false;
+   $('#state').textContent=profileDraft.size?unsavedProfile:'Sparat i den här webbläsaren';
+   render();
+   $('#notice').textContent='Säkerhetskopian har importerats.';
+  }),writeProblem);
  }catch{alert('Ogiltig eller oläsbar säkerhetskopia. Inga data ändrades.');}
  finally{e.target.value='';}
 };
-if(!demoState)try{profile=JSON.parse(localStorage.getItem(storageKey('profile')))||{}}catch{}
-function profileView(){return head('Min profil','Fyll i det du vet. Inga dokument laddas upp här.')+`<section class="card">${profileFields.map(k=>`<label>${esc(k)}<input data-profile="${esc(k)}" value="${esc(profile[k]||'')}" placeholder="Ej angivet / behöver bekräftas"></label>`).join('')}<button id="save-profile" class="primary">Spara profil</button><p id="profile-notice" role="status"></p></section>`}
-document.addEventListener('click',e=>{
- if(e.target.id!=='save-profile')return;
- document.querySelectorAll('[data-profile]').forEach(el=>profile[el.dataset.profile]=el.value);
- try{
-  if(demoState&&storageBlocked)throw Error('Existing demo storage needs recovery');
-  localStorage.setItem(storageKey('profile'),JSON.stringify(profile));
-  $('#profile-notice').textContent='Profilen är sparad i den här webbläsaren.';
- }catch{$('#profile-notice').textContent='Kunde inte spara profilen.'}
+// Only the committed profile belongs in exports. Keep edited fields in
+// memory across view changes, including while a save is queued or in flight.
+const profileDraft=new Map();
+const unsavedProfile='Profilen har ändrats. Välj Spara profil för att spara ändringarna.';
+const savingProfile='Sparar profilen…';
+let pendingProfile=null;
+const profileValue=key=>profileDraft.get(key)??profile[key]??'';
+function profileMessage(){
+ if(pendingProfile&&profileFields.every(key=>profileValue(key)===pendingProfile[key]))return savingProfile;
+ return profileDraft.size?unsavedProfile:'';
+}
+function profileView(){
+ const fields=profileFields.map(k=>`<label>${esc(k)}<input data-profile="${esc(k)}" value="${esc(profileValue(k))}" placeholder="Ej angivet / behöver bekräftas"></label>`).join('');
+ return head('Min profil','Fyll i det du vet. Inga dokument laddas upp här.')+
+  `<section class="card">${fields}<button id="save-profile" class="primary">Spara profil</button><p id="profile-notice" role="status">${profileMessage()}</p></section>`;
+}
+function profileStatus(message){
+ $('#state').textContent=message;
+ const notice=$('#profile-notice');
+ if(notice)notice.textContent=message;
+}
+function acceptProfile(next){
+ profile=next;
+ for(const [key,value] of profileDraft){
+  if(value===(next[key]??''))profileDraft.delete(key);
+ }
+ // A different operation (such as an AI import) may have filled a field
+ // while this form was open. Leave newer edits and the caret intact.
+ for(const input of document.querySelectorAll('[data-profile]')){
+  const value=profileValue(input.dataset.profile);
+  if(input.value!==value)input.value=value;
+ }
+}
+document.addEventListener('input',e=>{
+ if(!e.target.matches('[data-profile]')||storageBlocked)return;
+ const key=e.target.dataset.profile,value=e.target.value;
+ if(!writePending&&value===(profile[key]??''))profileDraft.delete(key);
+ else profileDraft.set(key,value);
+ profileStatus(profileMessage()||'Inga ändringar att spara.');
 });
-render();
-
-openWatchFromHash();
+document.addEventListener('click',async e=>{
+ if(e.target.id!=='save-profile')return;
+ if(storageBlocked){writeProblem(workspaceProblem()||'Kontrollera varningen överst på sidan innan du sparar.');return}
+ if(writePending){writeProblem('En sparning pågår. Vänta tills den är klar.');return}
+ const next=Object.fromEntries(Array.from(document.querySelectorAll('[data-profile]'),el=>[el.dataset.profile,el.value]));
+ for(const key of profileFields){
+  if(next[key]!==profileValue(key))profileDraft.set(key,next[key]);
+ }
+ pendingProfile=next;
+ profileStatus(savingProfile);
+ try{
+  await editWorkspace(()=>persistStudentBackup({data:db,profile:next},()=>{
+   acceptProfile(next);
+   if(!storageBlocked)profileStatus(profileDraft.size?unsavedProfile:'Profilen är sparad i den här webbläsaren.');
+  }));
+ }finally{pendingProfile=null}
+});
+function recoveryPanel(message){
+ storageBlocked=true;
+ $('#state').textContent='Sparandet är pausat';
+ $('#recovery')?.remove();
+ const panel=document.createElement('section');
+ panel.id='recovery';
+ panel.className='card';
+ panel.setAttribute('role','alert');
+ $('#view').before(panel);
+ function note(text){
+  const p=document.createElement('p');
+  p.textContent=text;
+  panel.append(p);
+ }
+ function button(label,action){
+  const b=document.createElement('button');
+  b.type='button';
+  b.textContent=label;
+  b.onclick=action;
+  panel.append(b);
+ }
+ note(message);
+ return {note,button};
+}
+function resolveWorkspace(previous,errors){
+ const {note,button}=recoveryPanel(errors.length?
+  'Kunde inte läsa följande äldre uppgifter – '+errors.join(', ')+'. Exporten innehåller bara läsbara uppgifter.':
+  'Det finns olika versioner av din arbetsyta. Stäng äldre flikar och jämför säkerhetskopiorna innan du väljer. Sparandet är pausat.');
+ function choose(label,value,description){
+  button(label,()=>{
+   if(!confirm(description+' Spara detta val och ladda om sidan? Osparade utkast försvinner.'))return;
+   withWorkspaceLock(()=>persistStudentBackup(value,()=>location.reload()),writeProblem);
+  });
+ }
+ if(errors.length){
+  $('#export').disabled=!hasContent({data:db,profile});
+  note('Den äldre kopian lämnas orörd. '+(demoState?'Du kan återställa demon.':'Du kan också återställa en säkerhetskopia.'));
+ }
+ if(!$('#export').disabled){
+  button('Exportera visade uppgifter',()=>$('#export').click());
+  choose(errors.length?'Fortsätt med läsbara uppgifter':'Behåll visade uppgifter',{data:db,profile},'De uppgifter som visas blir din arbetsyta.');
+ }
+ if(!previous)return;
+ function alternative(label,snapshot,description){
+  note(description);
+  button('Exportera '+label,()=>downloadBackup(snapshot,'lia-kompassen-alternativ-'+label.replaceAll(' ','-')+'.json'));
+  choose('Använd '+label,snapshot,description);
+ }
+ const raw=workspaceBase;
+ if(previous.current!==raw.current){
+  try{
+   const {snapshot,errors}=combinedParts(raw.current);
+   if(errors.length){
+    note('Den äldre arbetsytan är skadad. Följande saknas helt eller delvis – '+errors.join(', ')+'.');
+    if(hasContent(snapshot))button('Exportera läsbara äldre uppgifter',()=>downloadBackup(snapshot,'lia-kompassen-läsbara.json'));
+   }else alternative('äldre arbetsyta',snapshot,'Den äldre arbetsytan ersätter både poster och profil.');
+  }catch{note('Den äldre arbetsytan saknas eller kan inte läsas.')}
+ }
+ const parts=legacyParts(raw);
+ if(previous.records!==raw.records&&previous.profile!==raw.profile&&
+    raw.records!==null&&raw.profile!==null&&!parts.errors.length){
+  alternative('äldre profil och poster',parts.snapshot,'Den äldre profilen och alla äldre poster ersätter det som visas.');
+ }
+ for(const [key,field,label] of [['profile','profile','profil'],['records','data','poster']]){
+  if(previous[key]===raw[key])continue;
+  if(field==='data'&&parts.recordErrors.length){
+   note('Den äldre kopian saknar uppgifter – '+parts.recordErrors.join(', ')+'.');
+   if(Object.values(parts.snapshot.data).some(rows=>rows.length)){
+    note('Exporten av läsbara äldre poster innehåller även den visade profilen.');
+    button('Exportera läsbara äldre poster',()=>downloadBackup({data:parts.snapshot.data,profile},'lia-kompassen-poster.json'));
+   }
+   continue;
+  }
+  if(field==='profile'&&parts.errors.includes('profilfält')){
+   note('Vissa fält i den äldre profilen är skadade. Kontrollera kopian innan du använder den.');
+   if(Object.keys(parts.snapshot.profile).length)button('Exportera läsbara profilfält',()=>downloadBackup({data:db,profile:parts.snapshot.profile},'lia-kompassen-profil.json'));
+   continue;
+  }
+  if(raw[key]===null||parts.errors.includes(label)){
+   note('Äldre uppgifter saknas eller kan inte läsas ('+label+').');
+   continue;
+  }
+  alternative('äldre '+label,{data:db,profile,[field]:parts.snapshot[field]},field==='profile'?
+   'Den äldre profilen ersätter hela profilen. Visade poster behålls.':
+   'Äldre poster ersätter alla visade poster. Visad profil behålls.');
+ }
+}
+window.addEventListener('storage',event=>{
+ if(!workspaceStore||!workspaceBase||!(event.key===null||Object.values(legacyKeys).includes(event.key))||!workspaceProblem())return;
+ recoveryPanel('En äldre version har ändrat uppgifter. Kopiera dina utkast, stäng äldre flikar och ladda om sidan för att kontrollera uppgifterna.');
+ writeProblem(changedWorkspace);
+});
+function showReadOnlyCopy(){
+ workspaceStore=null;
+ if(demoState)$('#reset-demo').disabled=true;
+ else $('#import-button').disabled=true;
+ // An inaccessible database may contain newer changes. Never migrate, restore,
+ // or silently present the legacy copy as current in this mode.
+ let fallback;
+ try{
+  workspaceBase=readLegacy();
+  fallback=legacyWorkspace(workspaceBase);
+ }catch{workspaceBase=null}
+ const {snapshot,previous,errors=[]}=fallback||{};
+ if(snapshot){
+  db=snapshot.data;profile=snapshot.profile;
+  $('#export').onclick=()=>downloadBackup(snapshot,'lia-kompassen-aldre-kopia.json');
+  const {note,button}=recoveryPanel(unavailableWorkspace+' Skrivskyddat läge. Du ser en äldre kopia som kan sakna de senaste ändringarna. Tillåt webbplatsdata och ladda om sidan.');
+  if(errors.length)note('Följande saknas helt eller delvis – '+errors.join(', ')+'.');
+  $('#export').disabled=!hasContent(snapshot);
+  if(!$('#export').disabled)button('Exportera visade uppgifter',()=>$('#export').click());
+  if(previous&&!sameLegacy(previous,workspaceBase)){
+   const other=legacyParts(workspaceBase);
+   if(other.errors.length)note('Även den separata kopian är skadad – '+other.errors.join(', ')+'.');
+   if(hasContent(other.snapshot))button('Exportera separat äldre kopia',()=>downloadBackup(other.snapshot,'lia-kompassen-separat.json'));
+  }
+ }else if(demoState){
+  const sample=demoState.newSample();
+  db=sample.data;profile=sample.profile;
+  recoveryPanel('Webbläsarens lagring är inte tillgänglig. Du ser bara fiktiva exempel. Ändringar kan inte sparas.');
+ }else{
+  $('#export').disabled=true;
+  recoveryPanel(unavailableWorkspace+' Inga uppgifter kan sparas eller exporteras här. Tillåt webbplatsdata och ladda om sidan.');
+ }
+}
+async function initializeWorkspace(){
+ try{
+  const {snapshot,previous,errors=[]}=await loadWorkspace();
+  const value=snapshot||demoState?.newSample();
+  if(value){db=value.data;profile=value.profile}
+  storageBlocked=false;
+  if(errors.length||(previous&&!sameLegacy(previous,workspaceBase)))resolveWorkspace(previous,errors);
+ }catch{showReadOnlyCopy()}
+ render();
+ openWatchFromHash();
+ document.body.inert=false;
+ document.body.dataset.ready='true';
+}
+initializeWorkspace();
 window.addEventListener('focus',refreshOverviewDay);
 document.addEventListener('visibilitychange',refreshOverviewDay);
 $('dialog').addEventListener('close',refreshOverviewDay);

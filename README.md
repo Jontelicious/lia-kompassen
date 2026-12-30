@@ -2,62 +2,188 @@
 
 **Planera. Organisera. Följ upp.**
 
-**[Prova interaktiv demo](https://jontelicious.github.io/lia-kompassen/demo/)** · **[Öppna tom studentmall](https://jontelicious.github.io/lia-kompassen/)** · **[Skapa ett eget repo från mallen](https://github.com/Jontelicious/lia-kompassen/generate)** · [Kom igång](#kom-igång)
+**[Prova interaktiv demo](https://jontelicious.github.io/lia-kompassen/demo/)** · **[Öppna studentmallen](https://jontelicious.github.io/lia-kompassen/)** · [Kom igång](#kom-igång) · [Ta hjälp av AI](#ta-hjälp-av-valfri-ai)
 
-En svensk arbetsyta för att planera LIA. Följ upp arbetsgivare i kalendern, håll ordning på kontakter och ansökningar i Kanban, samla CV och projekt och förbered intervjuer.
+Här samlar du arbetsgivare, kontakter och ansökningar när du söker LIA (lärande i arbete). Se vad du behöver följa upp i kalendern, flytta ansökningar på en Kanban-tavla och förbered dig inför intervjuer.
 
 [![LIA-kompassens översikt med fiktiva arbetsgivare, uppföljningar och ansökningsfrister](assets/demo-overview.jpg)](https://jontelicious.github.io/lia-kompassen/demo/)
 
-Mallen startar tom. Du kan använda den utan konto, AI-tjänst, API-nyckel eller byggsteg. Uppgifterna sparas i den webbläsare där du använder appen.
+## Hur vill du använda LIA-kompassen?
 
-**English summary:** A local-first Swedish web application template for vocational internship (LIA) planning, employer contacts, application tracking and follow-ups. No account or build step is required for the public template. Optional private synchronization requires a separate setup.
+| Jag vill … | Börja här | Vad behöver jag? |
+| --- | --- | --- |
+| Se hur appen fungerar | [Prova demon med fiktiva uppgifter](https://jontelicious.github.io/lia-kompassen/demo/) | En webbläsare |
+| Organisera mitt eget LIA-sökande | [Öppna studentmallen](https://jontelicious.github.io/lia-kompassen/) | En egen webbläsarprofil |
+| Köra appen på min dator | [Ladda ned och kör lokalt](#kör-lokalt) | Python 3 |
+| Anpassa koden på GitHub | [Skapa en egen kopia](#egen-webbversion) | Ett GitHub-konto |
+| Synka dator och mobil automatiskt | [Sätt upp privat synk](#valfritt--synk-mellan-dina-egna-enheter) | Egen server, databas och åtkomstskydd |
 
-Demot börjar med en ifylld fiktiv arbetsyta. Du kan öppna ansökningar, flytta kort i Kanban och prova uppföljningar i kalendern. Ändringar stannar i demots egen lagring i webbläsaren. Välj **Återställ demo** för att ersätta dem med nya exempel. Byt till den tomma studentmallen när du vill börja med egna uppgifter eller importera en säkerhetskopia. När du kör appen lokalt finns demot på [http://127.0.0.1:8765/demo/](http://127.0.0.1:8765/demo/).
+**Osäker på var du ska börja?** Öppna demon och flytta ett kort i Kanban. Välj **Återställ demo** för att få tillbaka exemplen. Välj **Öppna tom studentmall** när du vill börja med egna uppgifter. Demon och studentmallen har separata arbetsytor. Du behöver varken konto, installation eller AI för att använda webbversionen.
 
-- [Läs snabbguiden](kom-igang-guide.txt)
-- [Läs om Google Kalender](#google-kalender)
-- [Kör lokalt](#kör-lokalt)
-- [Hämta instruktionen till valfri AI](kom-igang-ai.txt)
-- [Hämta instruktionen för egen privat synk](privat-synk-ai.txt)
+**Din arbetsyta sparas i webbläsaren.** Använd ett vanligt fönster i en egen profil och spara länken som bokmärke. Den som använder samma profil på din dator kan se uppgifterna. [Så fungerar lagring och säkerhetskopiering](#lagring-och-säkerhetskopiering)
 
 ## Kom igång
 
-1. Öppna webbversionen och välj **Min profil**. Fyll i dina perioder, ort och intressen. Använd fiktiva uppgifter när du provar den delade demon.
-2. Välj **Arbetsgivare → + Arbetsgivare** för att lägga in en organisation och ett uppföljningsdatum. **Översikt** och **Kalender** visar datumet. Du kan även öppna ett kalenderutkast som du själv sparar i Google Kalender.
-3. Lägg till ett ansökningsutkast under **Ansökningar**. Fälten **Länk till CV** och **Länk till karriärsida** ger två separata länkar på ansökningskortet. Välj **Öppna ansökan** för att läsa hela utkastet. Dokumentet ligger kvar där du redan sparar det. Kontrollera vem som kan öppna det.
-4. Lägg in annonser under **Bevakade LIA-platser**. En angiven sista ansökningsdag visas i kalendern. Du kan ta hjälp av [bevakningsprompten](lia-bevakning-ai.txt) och föra in granskade fynd själv.
-5. Exportera dina uppgifter via **Säkerhetskopiering → Exportera data**. Tänk på att JSON-filen innehåller dina poster och behöver förvaras privat.
+1. Öppna [studentmallen](https://jontelicious.github.io/lia-kompassen/). På mobilen hittar du flikarna under **Meny**.
+2. Välj **Min profil**. Fyll i det du vet om LIA-period, ort och intressen. Klicka på **Spara profil**.
+3. Välj **Arbetsgivare → + Arbetsgivare**. Skriv ett namn i **Rubrik / organisation** och en kort anteckning i **Beskrivning / period / underlag**. Båda behövs. Ett exempel är *Fråga om de tar emot LIA-studenter i höst*.
+4. Välj ett datum i **Följ upp den** och klicka på **Spara i appen**. Titta i **Översikt** och **Kalender** för att se din första uppföljning.
+5. Välj **Säkerhetskopiering → Exportera data**. Spara filen privat och upprepa efter viktiga ändringar.
 
-Ansöknings- och kontaktstatus är egna noteringar. Ett utkast i appen innebär ingen kontakt med arbetsgivaren.
+Har du redan en annons? Välj **Bevakade LIA-platser → + Lägg till annons**. Sista ansökningsdag visas i kalendern. Under **Ansökningar → + Planera ansökan** kan du skriva ett utkast och länka till ditt CV och arbetsgivarens karriärsida. Välj **Öppna ansökan** för att läsa hela texten. Appen skickar inga ansökningar eller meddelanden.
 
-## Google Kalender
+[Läs snabbguiden som text](kom-igang-guide.txt) · [Vanliga frågor och felsökning](#vanliga-frågor-och-felsökning)
 
-Öppna **Kom igång & AI-stöd → Öppna kalenderguiden** i appen. Guiden visar hur du öppnar och sparar ett utkast i Google Kalender och hur du kan sätta upp direktsparande i en egen privat installation. Ta hjälp av [instruktionen för valfri kodassistent](google-kalender-ai.txt) om du vill bygga tillägget i din egen kopia.
+## Ta hjälp av valfri AI
+
+Har du redan en kursplan, en lista med arbetsgivare eller anteckningar från ett projekt? Låt en AI-assistent sortera informationen så slipper du skriva in allt från början. En vanlig chatt räcker. Du kan också använda en lokal modell. Vill du lägga in flera poster på en gång? Gå direkt till [Fyll i flera uppgifter samtidigt](#fyll-i-flera-uppgifter-samtidigt).
+
+**Dela bara det som behövs.** Använd gärna ett alias och korta, avidentifierade utdrag. Håll privata kontakter, dokumentlänkar med behörigheter, lösenord och säkerhetskopior utanför chatten. Kontrollera alltid datum, meriter och källor själv.
+
+### Få hjälp steg för steg
+
+Kopiera texten nedan till en AI-assistent. Du kan också använda [den utförligare startprompten](kom-igang-ai.txt).
+
+```text
+Hjälp mig använda den befintliga LIA-kompassen på svenska.
+https://github.com/Jontelicious/lia-kompassen
+
+Fråga vad jag vill göra först. Hjälp mig välja mellan demon,
+studentmallen och en lokal kopia. Ge mig ett steg i taget.
+
+Utgå från min utbildning, LIA-period, ort och intressen.
+Återanvänd mina svar och förbered text för appens fält.
+Föreslå arbetsgivare att undersöka och nästa steg.
+Ange källor när det går och markera vad jag behöver kontrollera.
+Be bara om korta, avidentifierade utdrag. Be aldrig om min
+säkerhetskopia, privata kontakter, personnummer, lösenord,
+hemliga länkar eller konfidentiellt material.
+Gissa aldrig. Kontakta ingen och publicera ingenting.
+```
+
+### Fyll i flera uppgifter samtidigt
+
+1. Öppna **Kom igång & AI-stöd → Kopiera förslagsprompt**. En prompt är helt enkelt en instruktion du klistrar in i chatten. Om kopieringen inte fungerar väljer du [Läs prompten](forslag-ai.txt) och kopierar texten själv.
+2. Klistra in den hos din AI-assistent. Har du redan börjat i en chatt kan du fortsätta där. Läs sammanställningen och be om ett JSON-svar när du är nöjd. JSON är ett textformat som appen kan läsa.
+3. Välj **Importera förslag** i samma flik i appen. Klistra in hela svaret eller välj en sparad JSON-fil. Klicka på **Granska förslag**.
+4. Kontrollera uppgifterna, markera det du vill lägga till och välj **Spara i appen**. Öppna sedan respektive flik och kontrollera resultatet.
+
+Du kan fylla i tomma profilfält och lägga till högst 30 poster åt gången i **Fakta & projekt**, **CV & profil**, **Arbetsgivare**, **Bevakade LIA-platser**, **Formuleringar** och **Intervjuträning**. Appen hoppar över ifyllda profilfält och möjliga dubbletter med samma rubrik inom en kategori eller samma annonslänk. Vanliga spårningsparametrar som `utm_source` och `gclid` påverkar inte jämförelsen. Om flera nya förslag har samma rubrik inom en kategori eller samma annonslänk väljer du själv vilken variant du vill spara. Förslagen får ingen automatisk verifiering. Kontrollera även snarlika namn.
+
+<details>
+<summary>Visa bilder från importen och prova med ett fiktivt exempel</summary>
+
+**1. Kopiera instruktionen eller öppna importen direkt.**
+
+![Avsnittet i Kom igång och AI-stöd med knappar för prompt och förslag](assets/guide-forslag.jpg)
+
+**2. Prova gärna i demon utan en AI-tjänst.** Kopiera hela exemplet till **Importera förslag** och välj **Granska förslag**.
+
+```json
+{
+  "schema": "lia-suggestions-v1",
+  "profile": {"Ort och pendling": "Exempelstad med omnejd"},
+  "items": [
+    {"type": "facts", "title": "Kursprojekt", "detail": "Jag dokumenterade gruppens tester."},
+    {"type": "orgs", "title": "Exempelbolaget", "detail": "Undersök möjligheten till LIA.", "city": "Exempelstad"}
+  ]
+}
+```
+
+**3. Välj vilka förslag som ska sparas.** Bilden visar en tom studentmall. I demon är flera profilfält redan ifyllda och hoppas därför över.
+
+![Granskning med ort och arbetsgivare markerade medan kursprojektet lämnas omarkerat](assets/guide-granska.jpg)
+
+</details>
+
+### Importera kontaktpersoner med AI
+
+1. Välj **Arbetsgivare** och klicka på arbetsgivarens namn.
+2. Klicka på **Importera kontaktförslag → Prompt för valfri AI → Kopiera prompt**.
+3. Klistra in instruktionen i en AI som kan läsa offentliga källor eller ge den relevanta offentliga länkar och utdrag. Behåll arbetsgivarens namn exakt som det står i appen.
+4. Klistra in enbart JSON-svaret i **Kontaktförslag i JSON** hos samma arbetsgivare. Välj **Granska förslag**.
+5. Öppna källorna och kontrollera att uppgifterna stämmer. Markera personerna du vill lägga till och välj **Spara i appen**.
+
+Du kan granska upp till 20 personer åt gången. Om AI:n inte hittar någon med en källa kan du prova en annan källa eller avbryta.
+
+<details>
+<summary>Visa var du hittar kontaktprompten</summary>
+
+![Kontaktimport för en fiktiv arbetsgivare med utfälld prompt, kopieringsknapp och svarsfält](assets/guide-kontakter.jpg)
+
+</details>
+
+## Lagring och säkerhetskopiering
+
+Studentmallen sparar uppgifter i webbläsarens lokala lagring. Andra besökare får en egen arbetsyta i sin webbläsare. Appen har ingen egen inloggning. Undvik inkognitoläge om du vill behålla det du skriver. Rensad webbplatsdata kan ta bort din arbetsyta.
+
+| Vad vill du göra? | Välj i appen |
+| --- | --- |
+| Lägga till uppgifter från en AI | **Kom igång & AI-stöd → Importera förslag** |
+| Lägga till personer hos en arbetsgivare | **Importera kontaktförslag** på arbetsgivarens sida |
+| Spara en kopia av hela arbetsytan | **Säkerhetskopiering → Exportera data** |
+| Återställa eller flytta hela arbetsytan | **Säkerhetskopiering → Importera data** i studentmallen |
+
+**Om en annan flik hann spara först** får du en varning. Kopiera din osparade text, ladda om sidan och för in den i den aktuella arbetsytan.
+
+**När du uppdaterar en egen kopia** bör du först exportera en säkerhetskopia och stänga alla gamla flikar. Öppna den nya versionen på samma adress i samma webbläsarprofil. Vid nästa sparning lägger appen profil och poster tillsammans i webbläsarens databas (IndexedDB). Äldre uppgifter ligger kvar i webbläsaren.
+
+**Om appen hittar olika versioner** pausas sparandet. En gammal flik kan ha visat ”sparat” fast ändringen bara finns i den äldre kopian.
+
+1. Kopiera eventuella utkast, stäng gamla flikar och ladda om den nya versionen.
+2. Välj **Exportera visade uppgifter** och exportera även alternativen du vill jämföra. Förvara filerna privat.
+3. Välj **Behåll visade uppgifter** eller läs vad som ersätts innan du väljer ett äldre alternativ. Om du bara behöver en uppgift kan du behålla det som visas och skriva in den uppgiften från den äldre kopian.
+
+**Om en del av den äldre kopian är skadad** visar appen vad som saknas. Om en post är skadad kan du fortfarande exportera de andra posterna i samma lista. Appen behåller också de profilfält som går att läsa. Kontrollera filen innan du väljer **Fortsätt med läsbara uppgifter**. Du kan också återställa en tidigare säkerhetskopia.
+
+**Om appen visar skrivskyddat läge** kan den bara läsa en äldre kopia. Välj **Exportera visade uppgifter** om knappen finns. Den senaste versionen kan innehålla fler ändringar. Tillåt webbplatsdata och ladda om sidan innan du jämför kopiorna. Rensa inte webbplatsdata för att felsöka.
+
+**När du redigerar Min profil** ligger utkastet kvar om du går till exempelvis Översikt och sedan återvänder. Klicka på **Spara profil** och vänta på bekräftelsen. Om du hinner ändra något medan appen sparar behöver du spara de nya ändringarna också. Utkast försvinner om du laddar om sidan, stänger fliken eller återställer en säkerhetskopia.
+
+**När du vill ta en säkerhetskopia direkt efter en ändring** väntar du tills appen bekräftar att ändringen är sparad. En export under pågående sparning innehåller den senast sparade versionen i fliken. Utkast ingår inte.
+
+**Importera data ersätter profilen och alla poster när du bekräftar.** Exportera först det du vill behålla på målenheten. För över filen privat, öppna den i studentmallen och granska sammanfattningen innan du bekräftar. Det här är en engångsflytt. Senare ändringar synkas inte automatiskt.
+
+Säkerhetskopian innehåller profil, poster och länkar. Dokumenten bakom länkarna ligger kvar hos sin leverantör. Kontrollera deras delningsinställningar. Förvara säkerhetskopior och privata dokument utanför appmappen och GitHub.
 
 ## Kör lokalt
 
-Öppna **Code → Download ZIP** på GitHub och packa upp filerna. Du som använder Git kan klona i stället.
+<details>
+<summary>Visa instruktioner för Windows, macOS och Linux</summary>
+
+[Ladda ned ZIP-filen](https://github.com/Jontelicious/lia-kompassen/archive/refs/heads/main.zip) eller välj **Code → Download ZIP** på GitHub. Packa upp den. Öppna mappen där du ser filen `start.py`. Om du använder Git kan du i stället köra följande.
 
 ```sh
 git clone https://github.com/Jontelicious/lia-kompassen.git
 cd lia-kompassen
 ```
 
-1. Installera [Python 3](https://www.python.org/downloads/) om det saknas.
-2. Öppna terminalen i appens mapp och kör **`python3 start.py`** på Linux eller macOS. Kör **`py -3 start.py`** i Windows PowerShell.
-3. Öppna [http://127.0.0.1:8765/](http://127.0.0.1:8765/) och håll terminalen öppen medan du använder appen. Stoppa servern med **Ctrl+C**.
+Kör versionskontrollen först. Om Python saknas, installera [Python 3](https://www.python.org/downloads/) eller använd din Linux-distributions pakethanterare. Öppna sedan terminalen igen.
 
-Servern lyssnar på din egen dator. Använd samma webbläsarprofil, adress och port nästa gång. För att flytta till en annan enhet, exportera först och importera i den nya kopian. Import ersätter arbetsytan efter att du granskat och bekräftat innehållet.
+| System | Öppna terminalen i mappen | Kontrollera | Starta |
+| --- | --- | --- | --- |
+| Windows | Skriv `powershell` i Utforskarens adressfält och tryck Enter | `py -3 --version` | `py -3 start.py` |
+| macOS | Öppna Terminal, skriv `cd ` med ett mellanslag, dra in mappen och tryck Retur | `python3 --version` | `python3 start.py` |
+| Linux | Högerklicka i mappen och välj att öppna en terminal, eller använd `cd` | `python3 --version` | `python3 start.py` |
 
-### Om du vill ha hjälp av en AI
+Öppna [studentmallen på din dator](http://127.0.0.1:8765/) eller [den lokala demon](http://127.0.0.1:8765/demo/). Servern lyssnar bara på din dator. Låt terminalen vara öppen medan du använder appen. Stoppa med **Ctrl+C**.
 
-Öppna din valfria AI eller kodassistent och använd instruktionen nedan. En AI utan terminalåtkomst kan visa vad du ska göra.
+**Nästa gång** kör du startkommandot i samma mapp och öppnar samma adress i samma webbläsarprofil. Uppgifterna ligger i webbläsaren även när du kör lokalt. Två lokala kopior på samma adress, port och sökväg i samma profil delar lagring.
 
-> Hjälp mig starta min kopia av LIA-kompassen lokalt. Fråga vilket operativsystem jag använder och om jag redan har laddat ned eller klonat mappen. Visa ett steg i taget. Använd det befintliga startskriptet och öppna appen på 127.0.0.1:8765. Hjälp mig prova med en fiktiv arbetsgivare och göra en JSON-backup. Be mig om lov före installation, ändring i koden eller publicering. Jag delar bara den tomma appkoden och fiktiva testdata.
+**Uppdatera** genom att först exportera en säkerhetskopia och stoppa servern. Packa upp den nya versionen i en ny mapp och starta därifrån. Behåll den gamla mappen tills du har kontrollerat att uppgifterna syns. Har du ändrat koden själv behöver du jämföra och föra över dina ändringar separat.
+
+**Vill du ha hjälp?** Kopiera detta till valfri AI-assistent.
+
+> Hjälp mig starta LIA-kompassen från https://github.com/Jontelicious/lia-kompassen lokalt. Fråga vilket operativsystem jag använder och om jag redan har hämtat mappen. Visa ett steg i taget. Använd projektets start.py och hjälp mig prova med fiktiva uppgifter. Fråga mig före installationer, kodändringar eller publicering.
+
+</details>
 
 ## Egen webbversion
 
-1. Välj **Use this template → Create a new repository** i [mallen](https://github.com/Jontelicious/lia-kompassen). För GitHub Free kan du välja ett publikt repo för Pages och lägga endast tom appkod där.
+<details>
+<summary>Visa stegen för en egen kopia på GitHub Pages</summary>
+
+1. Välj **Use this template → Create a new repository** i [mallen](https://github.com/Jontelicious/lia-kompassen) eller [skapa en kopia direkt](https://github.com/Jontelicious/lia-kompassen/generate). För GitHub Free kan du välja ett publikt repo för Pages och lägga endast tom appkod där.
 2. I det nya repot, öppna **Settings → Pages**. Välj **Deploy from a branch**, grenen **main** och mappen **/(root)**. Klicka **Save**.
 3. När sidan är publicerad, öppna **Visit site**. En ny adress har egen webbläsarlagring. Flytta eventuella poster med säkerhetskopiering.
 
@@ -65,22 +191,55 @@ GitHub Pages är avsett att göra webbplatsen tillgänglig för besökare. Lagra
 
 Den som föredrar Lovable kan använda ett [separat remixprojekt](https://lovable.dev/projects/15b75fd8-8524-452a-8939-c7c54e4327df/remix) och kontrollera dess åtkomst separat.
 
+</details>
+
+## Google Kalender
+
+Öppna **Kom igång & AI-stöd → Öppna kalenderguiden**. Du får se ett utkast med rubrik och datum som du själv sparar i Google Kalender. Senare ändringar gör du där. [Direktsparande](google-kalender-ai.txt) kräver ett separat tillägg i en egen privat installation.
+
+## Bevaka LIA-annonser
+
+Kopiera [instruktionen för annonsbevakning](lia-bevakning-ai.txt) till en AI-assistent och fyll i dina sökvillkor. Återkommande sökningar kräver att tjänsten kan schemalägga dem. Annars kan du göra om sökningen manuellt. Kontrollera alltid originalannonsen och LIA-perioden. Lägg in fynden själv eller använd förslagsprompten. Studentmallen hämtar inga annonser i bakgrunden.
+
 ## Valfritt · synk mellan dina egna enheter
 
 Det enklaste sättet att flytta data är JSON-export och import. Automatisk privat synk kräver en egen server och databas. Den publika studentmallen har lokal lagring som standard.
 
+<details>
+<summary>Visa avancerad konfiguration för en egen installation</summary>
+
 1. Skapa ett eget privat repo med den tomma koden och lägg till det i din valfria kodassistent. Välj en värd och en egen databas. Ett exempel är en Worker och en D1-databas hos Cloudflare.
-2. Ge assistenten [prompten för privat synk](privat-synk-ai.txt). Den beskriver samma princip som en ägarprivat arbetsyta med versionskontrollerade skrivningar, återställbara lokala utkast och bevarad versionshistorik.
+2. Ge assistenten [prompten för privat synk](privat-synk-ai.txt). Den beskriver hur du kan begränsa åtkomsten till dig själv, behålla utkast och undvika att äldre ändringar skriver över nyare.
 3. Låt värdens etablerade åtkomstskydd kräva ditt konto för hela din app och alla API-adresser. Kontrollera åtkomst från ett inkognitofönster och från en annan identitet. Följ värdens aktuella instruktioner för serverns verifiering av identitet och sessionsuppgifter. Ha nycklar och databasåtkomst på servern.
 4. Testa först med fiktiva poster på två enheter. Ändra samma post samtidigt och kontrollera att servern avvisar en föråldrad skrivning samt att båda versionerna går att återställa. Testa också att exportera och importera före flytt av riktiga uppgifter.
 
 Värdens dokumentation för exemplet [D1 och Workers](https://developers.cloudflare.com/d1/get-started/) · [Ägaråtkomst med Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
 
-## Lagring, säkerhetskopiering och vidareutveckling
+</details>
 
-- Håll backupen privat. Den innehåller profil, poster och deras länkar. Dokumenten bakom länkarna ligger kvar hos sin leverantör. Temavalet sparas i webbläsaren.
-- Rensad webbläsardata eller byte av profil, adress, port eller enhet kan ge en tom arbetsyta. Exportera före en flytt. Import ersätter innehållet efter en sammanfattning och en bekräftelse.
-- Mallen använder statiska HTML-, CSS- och JavaScript-filer. `index.html` är ingången, `storage.js` hanterar lokal lagring och backup, `app.js` samlar vyer och formulär. `work.js`, `watch.js`, `calendar-view.js` och `contact-import.js` hanterar sina respektive arbetsflöden.
-- Rapportera fel med webbläsare, steg och förväntat resultat. Använd en fiktiv testpost och anonymiserade skärmbilder.
+## Vanliga frågor och felsökning
+
+| Fråga | Svar |
+| --- | --- |
+| Kostar appen något? | Grundversionen är gratis. Valfria AI-tjänster och egen drift kan kosta pengar. |
+| Behöver jag GitHub, AI eller programmeringskunskaper? | Nej. Du kan använda studentmallen direkt i webbläsaren. |
+| Kan jag använda mobilen? | Ja. På en ny enhet börjar du med en egen arbetsyta. Använd säkerhetskopiering för att flytta uppgifter. |
+| Var är mina uppgifter? | Kontrollera först att du använder samma enhet, webbläsarprofil och adress, inklusive port och sökväg. Kontrollera också om du öppnat demon. Undvik att rensa webbplatsdata. |
+| Varför kan jag inte spara en arbetsgivare? | Fyll i både rubrik och beskrivning. Om det ändå inte går att spara, kopiera texten till en privat anteckning innan du stänger sidan. Säkerhetskopian innehåller bara det som redan har sparats. |
+| Varför fungerar inte AI-svaret? | Kontrollera att du använt rätt prompt och rätt import. Be om enbart JSON utan extra text. Förslag och kontaktpersoner har olika format. |
+| Varför saknas ett förslag? | Redan ifyllda profilfält och möjliga dubbletter hoppas över. Kontrollera även sökfilter. Du kan redigera en befintlig post direkt. |
+| Vad gör jag om port 8765 är upptagen? | Kontrollera om LIA-kompassen redan körs i en annan terminal. Stoppa bara en server du känner igen. |
+| Skickas något när jag flyttar ett kort? | Nej. Kontaktläge och ansökningsstatus är dina egna noteringar. |
+| Får min egen kopia uppdateringar? | Du kan anpassa appen själv. Uppdateringar av originalet behöver föras över manuellt. |
+
+## För utvecklare
+
+Mallen använder HTML, CSS och JavaScript utan byggsteg. `index.html` är ingången. `storage.js` hanterar lagring och säkerhetskopior. `app.js` samlar vyer och formulär. `work.js`, `watch.js`, `calendar-view.js`, `contact-import.js` och `forslag.js` hanterar respektive arbetsflöde.
+
+Kör `python3 tests/test_suggestions.py -v` från projektmappen med Python, Playwright för Python och Chromium installerade. Testerna använder en tillfällig lokal server och fiktiva uppgifter. Dessa testverktyg behövs bara vid utveckling.
+
+Rapportera gärna fel med webbläsare, steg och förväntat resultat. Använd fiktiva testposter och anonymiserade skärmbilder.
+
+**English summary** — A Swedish browser-based planner for vocational internships (LIA). No account or build step is required. Students can review suggested additions from an optional AI assistant before saving them locally. Private synchronization requires separate infrastructure.
 
 [MIT-licens](LICENSE).

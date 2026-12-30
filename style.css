@@ -783,3 +783,13 @@ form:has(#calendar-draft) .dialog-actions > p { display: none; }
 .guide-page { width: min(100%, 54rem); margin: 0 auto; padding: 16px; }
 .guide-page .guide-section { margin: 16px 0; }
 .guide-page li + li { margin-top: 8px; }
+#view .guide-section { margin: 0 0 16px; max-width: 56rem; }
+#view .guide-section h2 { margin-top: 0; }
+#view .guide-section li + li { margin-top: 8px; }
+#view .guide-section ol { padding-left: 1.4rem; }
+#view .guide-section summary { cursor: pointer; font-weight: 650; }
+#suggestion-error { color: var(--red); }
+#suggestion-error:empty, #suggestion-result:empty { margin: 0; }
+form:has(#suggestion-file) .dialog-actions > button[type="submit"] { display: none; }
+#suggestion-file { max-width: 100%; }
+#fields .contact-import-choice { flex-wrap: wrap; }

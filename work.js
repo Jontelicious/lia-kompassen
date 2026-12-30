@@ -359,23 +359,31 @@ function saveContact(o,ci,f){
  return true;
 }
 function archiveContact(i,ci){
- const o=db.orgs[i], list=contactList(o), c=list?.[ci];
+ const o={...db.orgs[i]}, list=contactList(o), c=list?.[ci];
  if(!c)return;
  if(!c.archived&&o.primaryContact===c.id)delete o.primaryContact;
  c.archived=!c.archived;
  o.contacts=JSON.stringify(list);
  o.updated=new Date().toISOString();
- save();render();
- $(`[data-archive="${i}:${ci}"]`)?.focus({preventScroll:true});
+ saveRecord('orgs',i,o,()=>{
+  if(tab!==3)return;
+  render();
+  if($('dialog').open)return;
+  $(`[data-archive="${i}:${ci}"]`)?.focus({preventScroll:true});
+ });
 }
 function primaryContact(i,ci){
- const o=db.orgs[i], c=contactList(o)?.[ci];
+ const o={...db.orgs[i]}, c=contactList(o)?.[ci];
  if(!c||c.archived)return;
  if(o.primaryContact===c.id)delete o.primaryContact;
  else o.primaryContact=c.id;
  o.updated=new Date().toISOString();
- save();render();
- $(`[data-primary="${i}:${ci}"]`)?.focus({preventScroll:true});
+ saveRecord('orgs',i,o,()=>{
+  if(tab!==3)return;
+  render();
+  if($('dialog').open)return;
+  $(`[data-primary="${i}:${ci}"]`)?.focus({preventScroll:true});
+ });
 }
 function board(){
  const org=boardArea==='orgs';
@@ -399,8 +407,8 @@ document.addEventListener('click',event=>{
  if(d.company!==undefined){company=db.orgs[Number(d.company)]??null;companyList=db.orgs;tab=3;contactFilter='';showView()}
  if(d.contactlog!==undefined){contactFilter=d.contactlog;render()}
  if(d.contact!==undefined){const [i,ci]=d.contact.split(':').map(Number);showContact(i,ci)}
- if(d.archive!==undefined){const [i,ci]=d.archive.split(':').map(Number);archiveContact(i,ci)}
- if(d.primary!==undefined){const [i,ci]=d.primary.split(':').map(Number);primaryContact(i,ci)}
+ if(d.archive!==undefined){const [i,ci]=d.archive.split(':').map(Number);editWorkspace(()=>{if(b.isConnected)archiveContact(i,ci)})}
+ if(d.primary!==undefined){const [i,ci]=d.primary.split(':').map(Number);editWorkspace(()=>{if(b.isConnected)primaryContact(i,ci)})}
  if(d.layout){layout=d.layout;render();$(`[data-layout="${layout}"]`).focus()}
  if(d.board){
   const fromBoard=tab===10;
@@ -426,22 +434,24 @@ document.addEventListener('change',event=>{
 // A drag belongs to one rendered board. Discard it after sync or navigation.
 let dragCard=null;
 const stagesFor=area=>area==='orgs'?contactStages:applicationStages;
-function moveRecord(area,index,target){
- const row=db[area]?.[index], key=area==='orgs'?'stage':'status';
- if(!row||!['orgs','applications'].includes(area)||!stagesFor(area).some(([s])=>s===target)
-    ||(row[key]??'')===target)return false;
- db[area][index]={...row,[key]:target,updated:new Date().toISOString()};
- return true;
-}
 function moveTile(index,target){
- if(tab!==10||!moveRecord(boardArea,index,target))return;
- const title=displayTitle(db[boardArea][index].title);
- save();
- render();
- const control=$('[data-move="'+index+'"]');
- control.focus({preventScroll:true});
- control.scrollIntoView({block:'nearest',inline:'nearest'});
- $('#move-result').textContent=title+' → '+stageLabel(target);
+ const area=boardArea,row=db[area][index],key=area==='orgs'?'stage':'status';
+ if(!row||!['orgs','applications'].includes(area)||!stagesFor(area).some(([s])=>s===target)
+    ||(row[key]??'')===target)return;
+ editWorkspace(()=>{
+  if(tab!==10||area!==boardArea||db[area][index]!==row)return;
+  const draft={...row,[key]:target,updated:new Date().toISOString()};
+  const title=displayTitle(row.title);
+  saveRecord(area,index,draft,()=>{
+   if(tab!==10||area!==boardArea)return;
+   render();
+   if($('dialog').open)return;
+   const control=$('[data-move="'+index+'"]');
+   control?.focus({preventScroll:true});
+   control?.scrollIntoView({block:'nearest',inline:'nearest'});
+   $('#move-result').textContent=title+' → '+stageLabel(target);
+  });
+ });
 }
 function moveMenu(o,i,stage){
  return `<select data-move="${i}" aria-label="Flytta ${esc(displayTitle(o.title))} till">
@@ -451,7 +461,11 @@ function moveMenu(o,i,stage){
 }
 document.addEventListener('change',e=>{
  const menu=e.target.closest('select[data-move]');
- if(menu?.isConnected&&menu.value!=='')moveTile(+menu.dataset.move,stagesFor(boardArea)[+menu.value][0]);
+ if(!menu?.isConnected||menu.value==='')return;
+ const target=stagesFor(boardArea)[+menu.value][0];
+ // This menu issues a command. Keep the same choice available for a retry.
+ menu.value='';
+ moveTile(+menu.dataset.move,target);
 });
 function stopDrag(){
  dragCard=null;

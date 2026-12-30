@@ -1,44 +1,76 @@
 LIA-KOMPASSEN · SNABBGUIDE
 
-1. PROVA
-Öppna https://jontelicious.github.io/lia-kompassen/.
-Börja under Min profil. Prova resten med en fiktiv arbetsgivare.
+VÄLJ VAR DU VILL BÖRJA
 
-2. KÖR DIN EGEN KOPIA
-Hämta Code → Download ZIP från https://github.com/Jontelicious/lia-kompassen/
-och packa upp. Om du använder Git kan du klona samma repo.
-Öppna en terminal i mappen.
-Linux/macOS: python3 start.py
-Windows PowerShell: py -3 start.py
-Öppna http://127.0.0.1:8765/. Stoppa med Ctrl+C.
-Fortsätt använda samma adress och webbläsarprofil för att se dina poster.
+Prova med fiktiva exempel
+https://jontelicious.github.io/lia-kompassen/demo/
 
-Prompt till valfri AI:
-"Hjälp mig köra min kopia av LIA-kompassen lokalt. Fråga vilket
-operativsystem jag har. Visa ett steg i taget från mappen till
-127.0.0.1:8765. Hjälp mig prova med en fiktiv arbetsgivare och exportera
-testdata. Använd projektets befintliga startskript."
+Börja med egna uppgifter
+https://jontelicious.github.io/lia-kompassen/
 
-3. PLANERA OCH FÖLJ UPP
-Lägg till en arbetsgivare och välj ett uppföljningsdatum. Det visas i
-Översikt och Kalender. Under Ansökningar kan du ange en länk till CV och
-en länk till karriärsidan. Håll reda på ansökan i Kanban.
-Lägg intressanta annonser under Bevakade LIA-platser. Ange sista
-ansökningsdag om den är verifierad. Datumet visas i Kalender.
-I Kalender är uppföljningar turkosa och ansökningsfrister gula.
-För Google Kalender öppnar du Kom igång & AI-stöd → Öppna kalenderguiden.
-Guiden visar både kalenderutkast och valfritt direktsparande i en egen
-privat installation.
+Båda fungerar utan konto och installation. Demon har en egen arbetsyta.
+Använd ett vanligt fönster i en egen webbläsarprofil. Uppgifterna sparas
+i webbläsaren. Alla med tillgång till samma profil kan se dem.
 
-4. FLYTTA DINA POSTER
-Exportera data under Säkerhetskopiering. Förvara JSON-filen privat.
-På den nya enheten, öppna appen och välj Importera data. Appen visar
-vad som kommer att ersättas. Exportera den befintliga arbetsytan före
-bekräftelse om den också innehåller data du vill behålla.
+DIN FÖRSTA UPPFÖLJNING
 
-5. VALFRI PRIVAT SYNK
-Läs avsnittet om privat synk i README:
-https://github.com/Jontelicious/lia-kompassen#valfritt--synk-mellan-dina-egna-enheter
-Använd privat-synk-ai.txt i valfri kodassistent om du vill sätta upp ett
-serveralternativ i en egen ägarprivat kopia. Testa åtkomst, konflikter och
-backup med fiktiva uppgifter innan du importerar dina poster.
+1. Välj Min profil. Fyll i det du vet och klicka på Spara profil.
+2. Välj Arbetsgivare → + Arbetsgivare. Fyll i både Rubrik / organisation
+   och Beskrivning / period / underlag. En kort anteckning räcker.
+3. Välj ett datum i Följ upp den och klicka på Spara i appen.
+4. Kontrollera uppföljningen i Översikt och Kalender.
+5. Välj Säkerhetskopiering → Exportera data. Förvara filen privat.
+
+På mobilen öppnar du flikarna via Meny. Lägg annonser och sista
+ansökningsdag under Bevakade LIA-platser. Skriv utkast i Ansökningar
+och följ läget i Kanban. Inga ansökningar skickas av appen.
+
+TA HJÄLP AV VALFRI AI
+
+Du kan hoppa över detta. Använd gärna korta, avidentifierade utdrag.
+Dela aldrig din säkerhetskopia, privata kontakter eller hemliga länkar.
+
+För flera uppgifter
+1. Välj Kom igång & AI-stöd → Kopiera förslagsprompt.
+2. Klistra in instruktionen i din AI-chatt. Granska sammanställningen.
+   Be sedan om JSON, ett textformat som appen kan läsa.
+3. Välj Importera förslag i samma flik i appen. Klistra in svaret
+   eller välj JSON-filen. Klicka på Granska förslag.
+4. Markera uppgifterna du vill lägga till. Välj Spara i appen.
+   Ifyllda profilfält och möjliga dubbletter hoppas över.
+
+För kontaktpersoner
+Öppna en arbetsgivare. Välj Importera kontaktförslag → Prompt för
+valfri AI → Kopiera prompt. Klistra in instruktionen i din AI-chatt.
+För tillbaka JSON-svaret till samma arbetsgivare. Välj Granska förslag,
+kontrollera källorna, markera personerna och välj Spara i appen.
+
+För annonsbevakning och Google Kalender
+Öppna Kom igång & AI-stöd. Där finns en separat prompt för annonser
+och en guide till kalenderutkast som du sparar i Google Kalender.
+
+FLYTTA DINA UPPGIFTER
+
+Exportera data under Säkerhetskopiering. Flytta JSON-filen privat.
+Välj Importera data i studentmallen på den nya enheten. En återställning
+ersätter hela profilen och alla poster när du bekräftar. Exportera först
+det du vill behålla på den nya enheten. Automatisk synk kräver egen drift.
+
+Är arbetsytan tom? Kontrollera webbläsarprofil, enhet, adress och port.
+Kontrollera också att du öppnat rätt version. Undvik att rensa webbplatsdata.
+
+KÖR LOKALT PÅ DIN DATOR OM DU VILL
+
+Hämta Code → Download ZIP från https://github.com/Jontelicious/lia-kompassen
+och packa upp filerna. Öppna en terminal i mappen med start.py.
+Du behöver Python 3. Kör kommandot för ditt system.
+
+Windows PowerShell    py -3 start.py
+Linux och macOS       python3 start.py
+
+Öppna http://127.0.0.1:8765/ och låt terminalen vara öppen.
+Stoppa med Ctrl+C. Nästa gång kör du samma kommando och använder
+samma adress och webbläsarprofil.
+
+Bilder, felsökning, installation och privat synk finns i guiden på
+https://github.com/Jontelicious/lia-kompassen#kom-igång

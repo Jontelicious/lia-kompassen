@@ -27,7 +27,8 @@ function parseContactImport(raw,employer){
   throw Error('Formatet stämmer inte. Använd prompten för kontaktförslag.');
  if(!employer.trim()||contactImportKey(data.employer)!==contactImportKey(employer))
   throw Error('Arbetsgivaren i förslaget matchar inte den öppna posten.');
- if(!data.contacts.length||data.contacts.length>contactImportMaxRows)
+ if(!data.contacts.length)throw Error('Inga kontaktförslag hittades. Prova en annan källa eller arbetsgivare.');
+ if(data.contacts.length>contactImportMaxRows)
   throw Error('Klistra in mellan 1 och 20 kontaktförslag.');
 
  return data.contacts.map((item,index)=>{
@@ -153,10 +154,10 @@ function submitContactImport(fields){
   return;
  }
  const additions=selected.map(({fields})=>({...fields,id:crypto.randomUUID(),verified:'',archived:false}));
- row.contacts=JSON.stringify([...current,...additions]);
- row.updated=new Date().toISOString();
- finishEdit(`[data-contact-import="${i}"]`);
- $('#notice').textContent=additions.length===1?'1 kontakt sparad.':additions.length+' kontakter sparade.';
+ const draft={...row,contacts:JSON.stringify([...current,...additions]),updated:new Date().toISOString()};
+ finishEdit('orgs',i,draft,`[data-contact-import="${i}"]`,()=>{
+  $('#notice').textContent=additions.length===1?'1 kontakt sparad.':additions.length+' kontakter sparade.';
+ });
 }
 
 document.addEventListener('click',async event=>{

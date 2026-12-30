@@ -4,8 +4,16 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+
+class TemplateHandler(SimpleHTTPRequestHandler):
+    def guess_type(self, path):
+        if str(path).lower().endswith(('.txt', '.md')):
+            return 'text/plain; charset=utf-8'
+        return super().guess_type(path)
+
+
 if __name__ == '__main__':
-    handler = partial(SimpleHTTPRequestHandler, directory=str(Path(__file__).resolve().parent))
+    handler = partial(TemplateHandler, directory=str(Path(__file__).resolve().parent))
     try:
         with ThreadingHTTPServer(('127.0.0.1', 8765), handler) as server:
             print('LIA-kompassen: http://127.0.0.1:8765/\nStoppa med Ctrl+C.', flush=True)

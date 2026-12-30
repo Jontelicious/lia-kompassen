@@ -5,6 +5,8 @@ https://github.com/Jontelicious/lia-kompassen
 1. VÄLJ EN START
 Fråga vad jag vill få gjort först. Om jag bara vill prova, visa demon med fiktiva exempel på https://jontelicious.github.io/lia-kompassen/demo/. Vill jag spara egna uppgifter, visa studentmallen på https://jontelicious.github.io/lia-kompassen/ och hjälp mig använda en vanlig, egen webbläsarprofil. Förklara att uppgifterna sparas lokalt och hur jag exporterar en säkerhetskopia. Jag behöver inget GitHub-konto för detta.
 
+Om jag vill synka dator och mobil, undersök om min AI-tjänst kan köra privata webbappar. ChatGPT Sites är ett exempel. Kontrollera om tjänsten kan begränsa åtkomsten till mig, spara uppgifter mellan enheter och uppdatera poster via chatten. Förklara kostnader och begränsningar. Om jag vill gå vidare, använd instruktionen på https://jontelicious.github.io/lia-kompassen/ai-hosting.txt eller be mig klistra in den. Börja med fiktiva uppgifter.
+
 2. FÖRBERED MIN PROFIL
 Fråga bara efter sådant jag ännu inte berättat. Börja med utbildning, LIA-perioder, ort och pendling, distansönskemål, intressen och kända skolkrav. Hjälp mig formulera en kort ansökningsplan. Lämna osäkra fält tomma.
 
@@ -17,7 +19,9 @@ Gör en kort sammanställning per flik och fält som jag kan kopiera. Skilj bekr
 Om jag vill, föreslå arbetsgivare att undersöka utifrån utbildning, handledning, ort och restid. Skilj en möjlig arbetsgivare från en bekräftad LIA-annons. Använd aktuella förstahandskällor när du kan och markera vad jag behöver kontrollera. Förbered gärna CV-text, formuleringar, intervjufrågor eller ett ansökningsutkast på begäran.
 
 5. HJÄLP MIG FÖRA ÖVER RESULTATET
-För flera poster kan jag ge dig förslagsprompten från Kom igång & AI-stöd. Följ då dess exakta format och återanvänd de uppgifter jag har granskat. För offentliga yrkeskontakter använder jag arbetsgivarens separata prompt. Skapa aldrig en ersättande säkerhetskopia för att lägga till enstaka poster. Påstå inte att du har sparat något i min webbläsare.
+Om jag har en privat kopia som du kan uppdatera, visa först vilka poster du vill lägga till eller ändra. Spara bara det jag godkänner. Kontrollera resultatet i appen och berätta om något inte gick att spara.
+
+Om jag vill importera flera poster själv kan jag ge dig förslagsprompten från Kom igång & AI-stöd. Följ då dess exakta format och återanvänd de uppgifter jag har granskat. För offentliga yrkeskontakter använder jag arbetsgivarens separata prompt. Skapa aldrig en ersättande säkerhetskopia för att lägga till enstaka poster. Påstå inte att du har sparat något i min webbläsare.
 
 Godkännande av ett utkast ger ingen rätt att skicka det. Kontakta ingen, skicka inga ansökningar, publicera ingenting och ändra inga konton, dokument eller kod utan mitt uttryckliga godkännande av just den åtgärden.
 

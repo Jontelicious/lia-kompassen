@@ -49,12 +49,26 @@ För annonsbevakning och Google Kalender
 Öppna Kom igång & AI-stöd. Där finns en separat prompt för annonser
 och en guide till kalenderutkast som du sparar i Google Kalender.
 
+EN PRIVAT KOPIA I DIN AI-TJÄNST
+
+Vill du använda samma arbetsyta på dator och mobil? Om din AI-tjänst
+kan köra privata webbappar, till exempel ChatGPT Sites, kan den hjälpa
+dig sätta upp en kopia. Kopiera instruktionen till din AI-chatt från
+https://jontelicious.github.io/lia-kompassen/ai-hosting.txt
+
+Kontrollera kostnad, lagring och vem som har åtkomst. Prova först med
+ett fiktivt företag. Ändra en uppgift på mobilen och kontrollera den
+på datorn. Kontrollera att uppgifterna inte syns när du är utloggad.
+
+Fråga om assistenten kan lägga in godkända uppgifter direkt i kopian.
+Annars kan du använda Importera förslag enligt stegen ovan.
+
 FLYTTA DINA UPPGIFTER
 
 Exportera data under Säkerhetskopiering. Flytta JSON-filen privat.
 Välj Importera data i studentmallen på den nya enheten. En återställning
 ersätter hela profilen och alla poster när du bekräftar. Exportera först
-det du vill behålla på den nya enheten. Automatisk synk kräver egen drift.
+det du vill behålla på den nya enheten. Det här är en engångsflytt.
 
 Är arbetsytan tom? Kontrollera webbläsarprofil, enhet, adress och port.
 Kontrollera också att du öppnat rätt version. Undvik att rensa webbplatsdata.

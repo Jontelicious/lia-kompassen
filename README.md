@@ -1,12 +1,32 @@
 # LIA-kompassen · Studentmall
 
-**Planera. Organisera. Följ upp.**
+[![LIA-kompassen – Planera. Organisera. Följ upp. Öppna den interaktiva demon.](assets/social-preview.jpg)](https://jontelicious.github.io/lia-kompassen/demo/)
 
-**[Prova interaktiv demo](https://jontelicious.github.io/lia-kompassen/demo/)** · **[Öppna studentmallen](https://jontelicious.github.io/lia-kompassen/)** · [Kom igång](#kom-igång) · [Ta hjälp av AI](#ta-hjälp-av-valfri-ai)
+**[Prova interaktiv demo](https://jontelicious.github.io/lia-kompassen/demo/)** · **[Öppna studentmallen](https://jontelicious.github.io/lia-kompassen/)** · [Så använder jag appen](#så-använder-jag-själv-lia-kompassen) · [Kom igång](#kom-igång) · [Ta hjälp av AI](#ta-hjälp-av-valfri-ai)
 
 Här samlar du arbetsgivare, kontakter och ansökningar när du söker LIA (lärande i arbete). Se vad du behöver följa upp i kalendern, flytta ansökningar på en Kanban-tavla och förbered dig inför intervjuer.
 
+## Så använder jag själv LIA-kompassen
+
+Jag kör en privat kopia i ChatGPT Sites. När jag hittar en intressant arbetsgivare på mobilen kan jag be min AI-assistent att lägga in uppgifterna åt mig. När jag sedan sätter mig vid datorn finns allt kvar i samma arbetsyta.
+
+> Lägg till Exempelbolaget i min LIA-kompass om det inte redan finns med. Lägg in en uppföljning om två veckor och skriv ”Fråga om de tar emot LIA-studenter” som nästa steg. Visa mig förslaget innan du sparar.
+
+Här är fler exempel på vad jag kan be assistenten om.
+
+- **Profil och projekt.** ”Fyll i min utbildning och mina LIA-perioder. Sammanfatta mina projekt under Fakta & projekt utifrån mina anteckningar.”
+- **Arbetsgivare.** ”Hitta företag inom mitt område på de orter jag valt. Visa vilka som har en aktuell LIA-annons och vilka jag kan kontakta på eget initiativ.”
+- **Kontaktuppgifter.** ”Leta efter en kontaktperson för praktik på företagets webbplats. Visa källan och lägg till de uppgifter jag godkänner. Lämna okända fält tomma.”
+- **Annonsbevakning.** ”Om du kan schemalägga sökningar, bevaka nya annonser som passar min ort och LIA-period. Visa bara nya träffar med länkar till originalannonserna.”
+
+Vill du göra likadant? [Så skapar du en privat kopia](#kör-lia-kompassen-i-din-ai-tjänst). Du kan också [använda valfri AI-chatt och själv välja vad du importerar](#fyll-i-flera-uppgifter-samtidigt) i den vanliga studentmallen. Den sparar uppgifterna i webbläsaren.
+
+<details>
+<summary>Visa en skärmbild av demon med fiktiva arbetsgivare</summary>
+
 [![LIA-kompassens översikt med fiktiva arbetsgivare, uppföljningar och ansökningsfrister](assets/demo-overview.jpg)](https://jontelicious.github.io/lia-kompassen/demo/)
+
+</details>
 
 ## Hur vill du använda LIA-kompassen?
 
@@ -14,13 +34,15 @@ Här samlar du arbetsgivare, kontakter och ansökningar när du söker LIA (lär
 | --- | --- | --- |
 | Se hur appen fungerar | [Prova demon med fiktiva uppgifter](https://jontelicious.github.io/lia-kompassen/demo/) | En webbläsare |
 | Organisera mitt eget LIA-sökande | [Öppna studentmallen](https://jontelicious.github.io/lia-kompassen/) | En egen webbläsarprofil |
+| Få hjälp att fylla i flera uppgifter | [Granska och importera förslag](#fyll-i-flera-uppgifter-samtidigt) | Valfri AI-assistent |
+| Använda samma arbetsyta på dator och mobil via AI | [Skapa en privat kopia i din AI-tjänst](#kör-lia-kompassen-i-din-ai-tjänst) | En tjänst med privata webbappar och lagring mellan enheter |
 | Köra appen på min dator | [Ladda ned och kör lokalt](#kör-lokalt) | Python 3 |
 | Anpassa koden på GitHub | [Skapa en egen kopia](#egen-webbversion) | Ett GitHub-konto |
-| Synka dator och mobil automatiskt | [Sätt upp privat synk](#valfritt--synk-mellan-dina-egna-enheter) | Egen server, databas och åtkomstskydd |
+| Själv sköta drift och synk | [Sätt upp privat synk](#valfritt--synk-mellan-dina-egna-enheter) | Egen server, databas och åtkomstskydd |
 
 **Osäker på var du ska börja?** Öppna demon och flytta ett kort i Kanban. Välj **Återställ demo** för att få tillbaka exemplen. Välj **Öppna tom studentmall** när du vill börja med egna uppgifter. Demon och studentmallen har separata arbetsytor. Du behöver varken konto, installation eller AI för att använda webbversionen.
 
-**Din arbetsyta sparas i webbläsaren.** Använd ett vanligt fönster i en egen profil och spara länken som bokmärke. Den som använder samma profil på din dator kan se uppgifterna. [Så fungerar lagring och säkerhetskopiering](#lagring-och-säkerhetskopiering)
+**Den publika studentmallen sparar dina uppgifter i webbläsaren.** Använd ett vanligt fönster i en egen profil och spara länken som bokmärke. Den som använder samma profil på din dator kan se uppgifterna. [Så fungerar lagring och säkerhetskopiering](#lagring-och-säkerhetskopiering)
 
 ## Kom igång
 
@@ -49,7 +71,9 @@ Hjälp mig använda den befintliga LIA-kompassen på svenska.
 https://github.com/Jontelicious/lia-kompassen
 
 Fråga vad jag vill göra först. Hjälp mig välja mellan demon,
-studentmallen och en lokal kopia. Ge mig ett steg i taget.
+studentmallen och en lokal kopia. Om jag vill synka dator och
+mobil, undersök om min AI-tjänst kan köra en privat kopia.
+Ge mig ett steg i taget.
 
 Utgå från min utbildning, LIA-period, ort och intressen.
 Återanvänd mina svar och förbered text för appens fält.
@@ -112,6 +136,19 @@ Du kan granska upp till 20 personer åt gången. Om AI:n inte hittar någon med 
 ![Kontaktimport för en fiktiv arbetsgivare med utfälld prompt, kopieringsknapp och svarsfält](assets/guide-kontakter.jpg)
 
 </details>
+
+## Kör LIA-kompassen i din AI-tjänst
+
+En AI-tjänst som kan köra privata webbappar och lagra uppgifter åt dig kan sköta driften. För att assistenten också ska kunna lägga in uppgifter direkt från chatten behöver den stöd för att skriva i just din kopia.
+
+1. Öppna [instruktionen för en privat kopia](ai-hosting.txt) och klistra in hela texten i din AI-chatt. [ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) är ett exempel. Du kan använda en annan tjänst med liknande funktioner.
+2. Be assistenten kontrollera om tjänsten kan begränsa åtkomsten till dig, synka uppgifter mellan enheter och låta chatten uppdatera enskilda poster. Fråga var uppgifterna lagras, vem som kan se dem och vad det kostar.
+3. Prova med ett fiktivt företag. Lägg till det på datorn, ändra nästa steg på mobilen och kontrollera ändringen på datorn. Öppna länken utloggad och kontrollera att uppgifterna är skyddade.
+4. Välj vilka uppgifter assistenten får använda. Granska förslagen innan de sparas. Om chatten saknar åtkomst till appen kan du [importera förslagen själv](#fyll-i-flera-uppgifter-samtidigt).
+
+**När du börjar med egna uppgifter**
+
+En privat kopia har en egen arbetsyta. Uppgifter från studentmallen följer inte med automatiskt. Förvara säkerhetskopior utanför chatten och håll din privata länk för dig själv.
 
 ## Lagring och säkerhetskopiering
 
@@ -203,7 +240,7 @@ Kopiera [instruktionen för annonsbevakning](lia-bevakning-ai.txt) till en AI-as
 
 ## Valfritt · synk mellan dina egna enheter
 
-Det enklaste sättet att flytta data är JSON-export och import. Automatisk privat synk kräver en egen server och databas. Den publika studentmallen har lokal lagring som standard.
+För en engångsflytt räcker det att exportera och importera en säkerhetskopia. För löpande synk behöver båda enheterna nå samma skyddade lagring. Du kan [låta en AI-tjänst sköta driften](#kör-lia-kompassen-i-din-ai-tjänst) eller sätta upp en egen lösning enligt stegen nedan. Den publika studentmallen sparar lokalt även om du använder samma AI-konto på båda enheterna.
 
 <details>
 <summary>Visa avancerad konfiguration för en egen installation</summary>
@@ -223,7 +260,7 @@ Värdens dokumentation för exemplet [D1 och Workers](https://developers.cloudfl
 | --- | --- |
 | Kostar appen något? | Grundversionen är gratis. Valfria AI-tjänster och egen drift kan kosta pengar. |
 | Behöver jag GitHub, AI eller programmeringskunskaper? | Nej. Du kan använda studentmallen direkt i webbläsaren. |
-| Kan jag använda mobilen? | Ja. På en ny enhet börjar du med en egen arbetsyta. Använd säkerhetskopiering för att flytta uppgifter. |
+| Kan jag använda mobilen? | Ja. Studentmallen börjar med en egen arbetsyta på varje enhet. Du kan [flytta uppgifterna eller ordna synk](#valfritt--synk-mellan-dina-egna-enheter). |
 | Var är mina uppgifter? | Kontrollera först att du använder samma enhet, webbläsarprofil och adress, inklusive port och sökväg. Kontrollera också om du öppnat demon. Undvik att rensa webbplatsdata. |
 | Varför kan jag inte spara en arbetsgivare? | Fyll i både rubrik och beskrivning. Om det ändå inte går att spara, kopiera texten till en privat anteckning innan du stänger sidan. Säkerhetskopian innehåller bara det som redan har sparats. |
 | Varför fungerar inte AI-svaret? | Kontrollera att du använt rätt prompt och rätt import. Be om enbart JSON utan extra text. Förslag och kontaktpersoner har olika format. |
@@ -240,6 +277,6 @@ Kör `python3 tests/test_suggestions.py -v` från projektmappen med Python, Play
 
 Rapportera gärna fel med webbläsare, steg och förväntat resultat. Använd fiktiva testposter och anonymiserade skärmbilder.
 
-**English summary** — A Swedish browser-based planner for vocational internships (LIA). No account or build step is required. Students can review suggested additions from an optional AI assistant before saving them locally. Private synchronization requires separate infrastructure.
+**English summary** — A Swedish browser-based planner for vocational internships (LIA). No account or build step is required. Students can review suggested additions from an optional AI assistant before saving them locally. For sync across devices, use a private copy with shared storage through a supported AI service or your own hosting provider.
 
 [MIT-licens](LICENSE).
